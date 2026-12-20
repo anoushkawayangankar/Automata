@@ -1,0 +1,7 @@
+# Business event schema
+
+Each event stores event_id (database id), organization_id, simulation_run_id, case_id, activity, timezone-aware timestamp, actor_id, department_id, entity_type, entity_id, status, duration_seconds and metadata (database event_metadata). Created/updated timestamps are included. Events use stable English activity names, repeated only for distinct transitions (for example partial goods receipts). Duration is time since the previous transition in the same execution path; it is elapsed workflow delay, not measured employee effort.
+
+CSV and JSON exports expose canonical names and PM4Py aliases: case:concept:name, concept:name, time:timestamp. Import timestamps as timezone-aware datetimes. CSV metadata is JSON encoded. CSV and JSON exports use identical event ordering (timestamp, event ID). Procurements use PROC- case IDs, rejected requests REJECT-, and sales SALE-. Tenant and run IDs must remain part of the case namespace when merging datasets. Distinct runs may reuse human-readable case numbers.
+
+No anomaly label or anomaly type is in the event feature metadata. Ground truth is stored separately in anomaly_labels and intentionally has no resource endpoint or event export. Operational run summaries may report anomaly counts; never join them into model input features. Activity names such as Invoice flagged are observed process outcomes and should be assessed for prediction-time availability in later ML milestones. No PM4Py pipeline is implemented here.

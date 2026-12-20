@@ -5,7 +5,7 @@ Open-source enterprise automation that will discover business processes, train m
 ## Problem and current status
 Business automation is fragmented across integration tools, manual approvals, and opaque execution systems. Automata aims to bring discovery, intelligence, workflow design, execution, and auditability into one modular platform.
 
-Milestone 1 implements the application and infrastructure foundation. It does not implement discovery, analytics, agents, training, workflow execution, authentication, or authorization. Do not expose this foundation directly to enterprise traffic.
+Milestones 1 and 2 implement the application foundation and a tenant-aware internal simulated manufacturing ERP. It does not implement discovery, analytics, agents, training, workflow execution, authentication, or authorization. Do not expose this foundation directly to enterprise traffic.
 
 ## Architecture and stack
 A modular monolith: Next.js + TypeScript + Tailwind frontend → versioned FastAPI API → PostgreSQL via SQLAlchemy/psycopg and Redis. Python 3.12, Alembic, uv, Pytest, Ruff, mypy, Docker Compose, GitHub Actions. Domain directories reserve future boundaries without pretending to implement them. See [architecture](docs/architecture.md).
@@ -70,6 +70,9 @@ CI runs these quality gates, real service connectivity, migrations, and a full C
 Python 3.12.14: 10 backend tests passed, one live integration test skipped. Frontend lint, TypeScript check, and production build passed. Docker is not installed locally; live connectivity, migration execution, container builds, and Compose smoke checks subsequently passed in [GitHub Actions](https://github.com/anoushkawayangankar/Automata/actions/runs/50635121899). One upstream Starlette/httpx deprecation warning is present. See [milestone evidence](docs/milestones/01-foundation.md).
 
 ## Roadmap
-See [roadmap](docs/roadmap.md). Milestone 2 requires explicit approval and will need agreed authentication, tenancy, integration scope, and data handling requirements.
+See [roadmap](docs/roadmap.md). Milestone 2 is implemented; see [simulation engine](docs/simulation-engine.md), [data model](docs/data-model.md), [event schema](docs/event-schema.md), [anomalies](docs/anomaly-generation.md) and [milestone evidence](docs/milestones/02-enterprise-simulation.md). Milestone 3 requires explicit approval.
 
 MIT licensed. Repository: https://github.com/anoushkawayangankar/Automata
+
+## Enterprise Simulation
+Enable SIMULATION_ENABLED and set a locally generated SIMULATION_API_KEY (at least 32 characters) in the backend environment. Compose forwards these from .env. All simulation reads/writes/exports require the key; no public tenant-data endpoints exist. Open Enterprise Simulation in the dashboard and enter the key, which stays in browser memory. Use the small profile for a quick run or defaults for 5,000 purchase orders. Run `uv run python -m app.simulation.benchmark` from apps/backend to reproduce the default measured data validation. The configured organization is fictional; employees are not login users. See the simulation guide for endpoint examples and limitations.

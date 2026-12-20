@@ -12,3 +12,6 @@ Alembic establishes an empty schema baseline and version table. There are no fab
 
 ## Limitations
 No tenancy, user accounts, execution, approvals, audit persistence, or ML implementation. HTTP 404 and validation errors retain FastAPI standard responses; unexpected exceptions share the centralized internal-error response. Readiness is availability evidence, not a workload benchmark. Database query statement timeouts and resilient execution policies must be designed before adding business operations. Multi-architecture Docker builds are configured using upstream images but have not been exercised locally.
+
+## Milestone 2: internal simulated ERP
+Tenant/run composite database references enforce isolated synthetic snapshots. The simulation module separates models, schemas, pure generator, independent validation, transactional service and authenticated API. A bounded background thread generates business records and meaningful event histories. The dashboard displays actual persisted runs and exports; labels stay outside event features. This extends the modular monolith without real integrations. Foundation descriptions above describe Milestone 1; Milestone 2 now adds tenancy-aware business records, while production user identity and execution remain future work. See [simulation architecture](simulation-engine.md) and [ER diagram](data-model.md).

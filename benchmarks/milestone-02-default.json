@@ -1,0 +1,52 @@
+{
+  "configuration": {
+    "seed": 42,
+    "start_date": "2025-01-01",
+    "end_date": "2025-12-31",
+    "departments": 6,
+    "employees": 100,
+    "suppliers": 50,
+    "customers": 200,
+    "products": 500,
+    "purchase_orders": 5000,
+    "anomaly_frequency": 0.08,
+    "workflow_delay_hours": 24
+  },
+  "counts": {
+    "departments": 6,
+    "employees": 100,
+    "suppliers": 50,
+    "customers": 200,
+    "products": 500,
+    "inventory": 500,
+    "purchase_requests": 5144,
+    "purchase_orders": 5000,
+    "purchase_order_items": 5000,
+    "goods_receipts": 5542,
+    "invoices": 4999,
+    "invoice_items": 4999,
+    "payments": 4895,
+    "sales_orders": 4948,
+    "business_events": 80992,
+    "anomaly_labels": 414
+  },
+  "anomalies": {
+    "inventory_shortage": 60,
+    "invoice_amount_mismatch": 53,
+    "duplicate_invoice": 51,
+    "unusual_transaction_amount": 48,
+    "unusual_purchasing_pattern": 45,
+    "suspicious_repeated_transactions": 58,
+    "supplier_delivery_delay": 51,
+    "excessive_approval_delay": 48
+  },
+  "organization_count": 1,
+  "generation_seconds": 0.851,
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "cases_checked": 10092,
+    "records_checked": 123289,
+    "validated_at": "2026-12-20T14:22:22.500043+00:00"
+  }
+}
