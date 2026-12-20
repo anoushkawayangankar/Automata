@@ -76,3 +76,5 @@ MIT licensed. Repository: https://github.com/anoushkawayangankar/Automata
 
 ## Enterprise Simulation
 Enable SIMULATION_ENABLED and set a locally generated SIMULATION_API_KEY (at least 32 characters) in the backend environment. Compose forwards these from .env. All simulation reads/writes/exports require the key; no public tenant-data endpoints exist. Open Enterprise Simulation in the dashboard and enter the key, which stays in browser memory. Use the small profile for a quick run or defaults for 5,000 purchase orders. Run `uv run python -m app.simulation.benchmark` from apps/backend to reproduce the default measured data validation. The configured organization is fictional; employees are not login users. See the simulation guide for endpoint examples and limitations.
+
+Milestone 2 verification: 20 local tests passed (two live checks deferred), strict backend lint/format/types and frontend lint/types/build passed. CI verified live default-dataset persistence, migration round trip and Docker Compose smoke checks; see the milestone evidence linked above.

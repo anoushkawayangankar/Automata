@@ -29,9 +29,13 @@ def authorized(authorization: Annotated[str | None, Header()] = None) -> str:
         raise HTTPException(
             503, "Development simulation is disabled or key is not configured"
         )
-    supplied = (authorization or "").removeprefix("Bearer ")
+    supplied = (
+        authorization[7:]
+        if authorization and authorization.startswith("Bearer ")
+        else ""
+    )
     if not secrets.compare_digest(
-        supplied, settings.simulation_api_key.get_secret_value()
+        supplied.encode(), settings.simulation_api_key.get_secret_value().encode()
     ):
         raise HTTPException(
             401, "Invalid development API key", headers={"WWW-Authenticate": "Bearer"}
@@ -78,7 +82,7 @@ def create_run(
                 session.add(
                     m.Organization(
                         id=organization,
-                        name=f"Fictional Meridian Manufacturing {organization[:8]}",
+                        name=f"Fictional Meridian Manufacturing {organization}",
                     )
                 )
                 session.flush()

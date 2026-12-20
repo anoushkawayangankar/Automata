@@ -10,7 +10,7 @@ See benchmarks/milestone-02-default.json for machine-readable evidence: one orga
 414 labels: inventory shortage 60; amount mismatch 53; duplicate invoice 51; unusual amount 48; unusual pattern 45; repeated transactions 58; delivery delay 51; approval delay 48.
 
 ## Verification
-Frontend lint, types and optimized production build passed locally. Backend regression and simulation tests, lint, formatting and mypy are being finalized. Docker remains unavailable locally; CI verifies migrations, full-default PostgreSQL persistence, connectivity and Compose smoke tests. Final CI results will be recorded after publication.
+Frontend lint, types and optimized production build passed locally. Backend local regression and simulation tests: 20 passed, 2 live-service tests skipped; Ruff lint/format and strict mypy passed. Docker remains unavailable locally. [CI run 50637129995](https://github.com/anoushkawayangankar/Automata/actions/runs/50637129995) passed all three jobs: migration upgrade/downgrade/re-upgrade, full-default PostgreSQL persistence, connectivity, frontend lint/types/build, Docker builds and Compose smoke tests. Subsequent validation/authentication hardening is rechecked by CI before v0.2.0 publication. Known nonfatal warnings: upstream Starlette/httpx deprecation and Node 20 action-runtime deprecation.
 
 ## Limitations
 Development-only single-tenant-key authorization, process-local non-durable worker, phase-based progress, simplified single-line USD purchasing and no production accounting. No real enterprise integration, process mining or ML training. Native Apple Silicon image execution remains unverified. See simulation-engine.md for full security and operational constraints.

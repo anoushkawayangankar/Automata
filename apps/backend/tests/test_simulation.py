@@ -161,6 +161,7 @@ def api(engine, monkeypatch):
 def test_protection_scope_pagination_filtering(api):
     path = "/api/v1/simulation/runs/run"
     assert api.get(path).status_code == 401
+    assert api.get(path, headers={"Authorization": KEY}).status_code == 401
     assert api.get(path, headers=HEADERS).status_code == 200
     assert (
         api.get(path.replace("/run", "/missing", 1), headers=HEADERS).status_code == 404
