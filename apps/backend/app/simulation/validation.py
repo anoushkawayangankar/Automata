@@ -23,7 +23,7 @@ def validate(
                     continue
                 values = {e.column.name: row[e.parent.name] for e in elements}
                 if not any(
-                    all(candidate[key] == value for key, value in values.items())
+                    all(candidate.get(key) == value for key, value in values.items())
                     for candidate in [by_table[target].get(values.get("id", ""), {})]
                 ):
                     errors.append(f"Foreign key violation in {table.name}")
@@ -75,6 +75,25 @@ def validate(
             or row["duration_seconds"] < 0
         ):
             errors.append("Invalid event time")
+        entity_tables = {
+            "purchase_request": "purchase_requests",
+            "purchase_order": "purchase_orders",
+            "invoice": "invoices",
+            "payment": "payments",
+            "sales_order": "sales_orders",
+        }
+        target = by_table.get(entity_tables.get(row["entity_type"], ""), {}).get(
+            row["entity_id"]
+        )
+        if (
+            target is None
+            or target["organization_id"] != row["organization_id"]
+            or target["simulation_run_id"] != row["simulation_run_id"]
+        ):
+            errors.append("Invalid event entity reference")
+        actor = by_table["employees"].get(row["actor_id"])
+        if actor is None or actor["department_id"] != row["department_id"]:
+            errors.append("Invalid event actor department")
         cases[row["case_id"]].append(row)
         if "anomaly" in str(row["event_metadata"]).lower():
             errors.append("Ground truth leaked into event features")
@@ -93,6 +112,26 @@ def validate(
         if balances[product] < 0:
             errors.append("Negative historical inventory")
     for rows in cases.values():
+        positions: dict[str, int] = {}
+        for index, row in enumerate(rows):
+            positions.setdefault(row["activity"], index)
+        for before, after in [
+            ("Purchase request created", "Purchase request reviewed"),
+            ("Purchase request reviewed", "Purchase request approved"),
+            ("Purchase request approved", "Purchase order created"),
+            ("Purchase order sent", "Goods received"),
+            ("Goods received", "Invoice received"),
+            ("Invoice received", "Invoice validated"),
+            ("Invoice approved", "Payment scheduled"),
+            ("Payment scheduled", "Payment completed"),
+            ("Sales order created", "Inventory issued"),
+        ]:
+            if (
+                before in positions
+                and after in positions
+                and positions[before] > positions[after]
+            ):
+                errors.append("Invalid business transition order")
         if [r["timestamp"] for r in rows] != sorted(r["timestamp"] for r in rows):
             errors.append("Causal event order failed")
     return {

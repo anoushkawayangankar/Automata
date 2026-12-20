@@ -55,7 +55,9 @@ def execute(engine: Engine, run_id: str, organization_id: str) -> None:
             run.status, run.progress = m.Status.completed, 100
             session.commit()
     except Exception as exc:  # noqa: BLE001 - worker records failure without leaking DB details
-        logger.error("simulation_failed: %s", type(exc).__name__)
+        logger.error(
+            "simulation_failed run_id=%s error_type=%s", run_id, type(exc).__name__
+        )
         with Session(engine) as session:
             run = session.get(m.SimulationRun, run_id)
             if run is not None:

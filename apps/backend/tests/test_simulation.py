@@ -315,3 +315,20 @@ def test_default_dataset_persisted_on_postgresql():
             session.execute(delete(m.Organization).where(m.Organization.id == org))
             session.commit()
         resources.close()
+
+
+def test_validator_rejects_corrupted_data():
+    from datetime import datetime
+
+    from app.simulation.validation import validate
+
+    config = SimulationConfig.small()
+    data = generate(config, ORG, "validation")
+    data["inventory"][0]["quantity"] += 1
+    data["purchase_order_items"][0]["total"] += Decimal(1)
+    data["business_events"][0]["entity_id"] = "nonexistent"
+    result = validate(data, datetime.combine(config.end_date, datetime.max.time(), UTC))
+    assert not result["valid"]
+    assert "Inventory reconciliation failed" in result["errors"]
+    assert "Purchase order totals disagree" in result["errors"]
+    assert "Invalid event entity reference" in result["errors"]
