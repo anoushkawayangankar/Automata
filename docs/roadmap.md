@@ -8,3 +8,6 @@
 6. Enterprise hardening: audit retention, reliability, performance, deployment and operational readiness.
 
 Milestones 1 and 2 are authorized. Milestone 3 has not started. Later milestone scope and acceptance criteria require user approval.
+
+## Planning granularity
+The six stages above are the established historical roadmap. [PROJECT_CONTEXT.md](context/PROJECT_CONTEXT.md#fourteen-milestone-planning-map) expands them into a proposed fourteen-milestone planning map at the user’s request. Only Milestones 1–2 have approved implementations; the expansion does not authorize later work or imply that fourteen milestones were previously agreed. Persistent context maintenance is not a new product milestone.

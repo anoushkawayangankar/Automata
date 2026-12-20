@@ -5,7 +5,7 @@ Open-source enterprise automation that will discover business processes, train m
 ## Problem and current status
 Business automation is fragmented across integration tools, manual approvals, and opaque execution systems. Automata aims to bring discovery, intelligence, workflow design, execution, and auditability into one modular platform.
 
-Milestones 1 and 2 implement the application foundation and a tenant-aware internal simulated manufacturing ERP. It does not implement discovery, analytics, agents, training, workflow execution, authentication, or authorization. Do not expose this foundation directly to enterprise traffic.
+Milestones 1 and 2 implement the application foundation and a tenant-aware internal simulated manufacturing ERP. It does not implement discovery, analytics, agents, training, workflow execution or production user authentication/authorization. Simulation access uses a development-only bearer key. Do not expose this foundation directly to enterprise traffic.
 
 ## Architecture and stack
 A modular monolith: Next.js + TypeScript + Tailwind frontend → versioned FastAPI API → PostgreSQL via SQLAlchemy/psycopg and Redis. Python 3.12, Alembic, uv, Pytest, Ruff, mypy, Docker Compose, GitHub Actions. Domain directories reserve future boundaries without pretending to implement them. See [architecture](docs/architecture.md).
@@ -78,3 +78,6 @@ MIT licensed. Repository: https://github.com/anoushkawayangankar/Automata
 Enable SIMULATION_ENABLED and set a locally generated SIMULATION_API_KEY (at least 32 characters) in the backend environment. Compose forwards these from .env. All simulation reads/writes/exports require the key; no public tenant-data endpoints exist. Open Enterprise Simulation in the dashboard and enter the key, which stays in browser memory. Use the small profile for a quick run or defaults for 5,000 purchase orders. Run `uv run python -m app.simulation.benchmark` from apps/backend to reproduce the default measured data validation. The configured organization is fictional; employees are not login users. See the simulation guide for endpoint examples and limitations.
 
 Milestone 2 verification: 20 local tests passed (two live checks deferred), strict backend lint/format/types and frontend lint/types/build passed. CI verified live default-dataset persistence, migration round trip and Docker Compose smoke checks; see the milestone evidence linked above.
+
+## Resuming development
+Read [AGENTS.md](AGENTS.md) and all [project context files](docs/context/PROJECT_CONTEXT.md), beginning with [current state](docs/context/CURRENT_STATE.md). [Decisions](docs/context/DECISIONS.md), [session history](docs/context/SESSION_LOG.md) and [next steps](docs/context/NEXT_STEPS.md) preserve evidence and pending work independently of conversation history. Only Milestones 1–2 are complete; later work requires approval.

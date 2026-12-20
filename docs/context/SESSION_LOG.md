@@ -1,0 +1,22 @@
+# Session log
+
+Chronological, concise, append-only development memory. Entries before context creation are reconstructed from commits, milestone documents, benchmark evidence and CI, not assumed conversation memory. All current entries are dated 2026-12-20; order follows Git ancestry rather than invented session timestamps.
+
+## 2026-12-20 · Milestone 1 foundation
+- Work: modular repository, FastAPI health/readiness/configuration/resources, Next.js shell, Compose/migrations/CI, license and development rules.
+- Commits: 58c45ef (foundation); 8223697 (passing CI evidence). Release v0.1.0 targets 58c45ef.
+- Problems/solutions recorded in milestone documentation: network sandbox made GitHub authentication appear invalid; authentication worked with network access. Default Python 3.9 replaced by explicitly selecting installed 3.12. Local Docker absent; live checks moved to CI. Next.js compiler IPC required sandbox escalation. Existing Git author details retained; email ownership could not be independently checked with token scopes.
+- Verification: local 10 tests passed/one integration skipped; lint/types/build passed. [CI 50635121899](https://github.com/anoushkawayangankar/Automata/actions/runs/50635121899) passed live services, migrations and Compose. Historical M1 statement that M2 had not started was true at that point and is superseded by the next entry.
+
+## 2026-12-20 · Milestone 2 enterprise simulation
+- Work: 17 enterprise models plus labels, deterministic generator, alternate workflows/events, independent validation, scoped APIs, development authorization and real simulation dashboard. No process mining or trained models.
+- Commits: 876a69a (domain/generator/API/tests); d97d5e7 (dashboard/config/CI); b5446be (methodology and benchmark); 7871592 (entity/transition validation and formatting); 25db6b2 (Bearer enforcement and evidence). Release v0.2.0 targets full commit 25db6b2da87eea995b11d2b94c4afa6d00ebb64a.
+- Problems/solutions: SQLite floating-point line-total comparisons failed; compare at currency precision while retaining Decimal/NUMERIC. Corruption tests cover inventory/totals/entity references. Bearer scheme enforced, comparison uses encoded bytes and organization names use full IDs. Worker errors retain generic API-visible messages and log run IDs/error types. Local Docker still unavailable; CI provides infrastructure evidence.
+- Verification: local 20 passed/two live skips. [Final CI 50637412858](https://github.com/anoushkawayangankar/Automata/actions/runs/50637412858) on release commit: 22 passed/one upstream warning, backend lint/format/mypy, frontend lint/types/build, migration round trip, default PostgreSQL persistence and Compose smoke all passed. Default benchmark: 5,000 POs, 4,999 invoices, 80,992 events, 414 labels; validation covered 123,289 records without errors. Timing/details remain in benchmarks/milestone-02-default.json.
+
+## 2026-12-20 · Persistent context and development memory
+- Work: inspected tracked repository files, domain/API/frontend source, tests, schema migrations, configuration/CI, existing docs and Git history. Created five context documents; extended AGENTS.md with mandatory session routines; linked memory from README/architecture and clarified roadmap/milestone status. No application code or new milestone implementation.
+- Evidence handling: retained stable application commit/tag; reconciled stale M1 tenancy and M2 release wording; recorded API version metadata mismatch. Existing roadmap has six stages; fourteen-part expansion is explicitly proposed, not historical approved scope.
+- Checks: documentation links and required sections, all 14 planning rows, Git references, whitespace and secret-pattern review are checked before commit. Runtime tests/builds are not rerun for this documentation-only change; application results above are explicitly historical. Release CI and remote refs are rechecked this session.
+- Publication: this entry belongs to the commit titled `docs: establish persistent project context and development memory`; locate its hash with `git log --all --grep='^docs: establish persistent project context and development memory$'`. Push verification is performed after commit; do not infer later remote/CI state from this entry alone.
+- Remaining work: await explicit Milestone 3 approval and agree scope/acceptance criteria. Production access, durable workers, real integrations and ML remain unimplemented.
