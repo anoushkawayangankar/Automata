@@ -3,6 +3,7 @@ from sqlalchemy import create_engine
 
 from app.config import get_settings
 from app.resources import Base
+from app.simulation import models  # noqa: F401
 
 engine = create_engine(str(get_settings().database_url))
 with engine.connect() as connection:

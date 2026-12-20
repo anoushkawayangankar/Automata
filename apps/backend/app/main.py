@@ -13,6 +13,7 @@ from starlette.responses import Response
 
 from app.config import get_settings
 from app.resources import Resources
+from app.simulation.api import router as simulation_router
 
 logger = logging.getLogger("automata")
 logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -29,8 +30,8 @@ app = FastAPI(title="Automata API", version="0.1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_settings().cors_origins,
-    allow_methods=["GET"],
-    allow_headers=["Content-Type"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
     allow_credentials=False,
 )
 
@@ -104,3 +105,4 @@ def readiness(request: Request) -> JSONResponse:
 
 
 app.include_router(router)
+app.include_router(simulation_router)
