@@ -35,6 +35,9 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-automata}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-automata}
       REDIS_URL: redis://redis:6379/0
+      SIMULATION_ENABLED: ${SIMULATION_ENABLED:-false}
+      SIMULATION_API_KEY: ${SIMULATION_API_KEY:-}
+      SIMULATION_ORGANIZATION_ID: ${SIMULATION_ORGANIZATION_ID:-00000000-0000-0000-0000-000000000001}
       CORS_ORIGINS: '["http://localhost:3000"]'
     depends_on:
       migrate: {condition: service_completed_successfully}
