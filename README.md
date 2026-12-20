@@ -67,7 +67,7 @@ curl --fail http://localhost:8000/api/v1/readiness
 CI runs these quality gates, real service connectivity, migrations, and a full Compose smoke test. Lockfiles are committed; use `uv sync --frozen` and `npm ci` for reproducibility. Never commit `.env` or enterprise data.
 
 ## Verified local results
-Python 3.12.14: 10 backend tests passed, one live integration test skipped. Frontend lint, TypeScript check, and production build passed. Docker is not installed locally; live connectivity, migration execution, and Compose verification await CI. One upstream Starlette/httpx deprecation warning is present. See [milestone evidence](docs/milestones/01-foundation.md).
+Python 3.12.14: 10 backend tests passed, one live integration test skipped. Frontend lint, TypeScript check, and production build passed. Docker is not installed locally; live connectivity, migration execution, container builds, and Compose smoke checks subsequently passed in [GitHub Actions](https://github.com/anoushkawayangankar/Automata/actions/runs/50635121899). One upstream Starlette/httpx deprecation warning is present. See [milestone evidence](docs/milestones/01-foundation.md).
 
 ## Roadmap
 See [roadmap](docs/roadmap.md). Milestone 2 requires explicit approval and will need agreed authentication, tenancy, integration scope, and data handling requirements.
