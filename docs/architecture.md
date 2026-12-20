@@ -1,0 +1,14 @@
+# Architecture
+
+## Foundation
+The frontend is a responsive client-rendered navigation shell. Navigation changes the selected panel; future feature panels state that they are planned. The live indicator polls backend readiness every 15 seconds with a five-second client timeout. It displays unavailable states rather than invented analytics.
+
+FastAPI provides a versioned API router. Configuration uses Pydantic Settings with validated PostgreSQL and Redis DSNs and explicit CORS origins. Synchronous SQLAlchemy and Redis clients run in FastAPI worker threads. SQLAlchemy uses pool pre-ping; PostgreSQL connects with a three-second timeout and Redis uses three-second connect/read timeouts. Application lifespan owns connection cleanup. Readiness checks are sequential and fail closed. Each request receives a generated correlation ID and structured JSON access event. Unexpected errors return a generic response and correlated error type without exception text or credentials.
+
+Alembic establishes an empty schema baseline and version table. There are no fabricated business tables. Compose starts PostgreSQL and Redis, then runs the migration job before starting the backend and frontend. Database and Redis use persistent named volumes. Ports bind to loopback. Runtime containers use non-root users. These are development foundations; deployment still needs TLS, authentication, authorization, secret injection, backup/restore exercises, observability retention, and capacity planning.
+
+## Boundaries
+`apps/backend/app` separates configuration, resources, and HTTP concerns. `apps/frontend` owns presentation. `engines`, `integrations`, `agents`, `ml`, and `benchmarks` reserve future domains. Avoid cross-domain database ownership as those modules arrive; expose typed interfaces before extracting services. No service extraction is justified in this milestone.
+
+## Limitations
+No tenancy, user accounts, execution, approvals, audit persistence, or ML implementation. HTTP 404 and validation errors retain FastAPI standard responses; unexpected exceptions share the centralized internal-error response. Readiness is availability evidence, not a workload benchmark. Database query statement timeouts and resilient execution policies must be designed before adding business operations. Multi-architecture Docker builds are configured using upstream images but have not been exercised locally.

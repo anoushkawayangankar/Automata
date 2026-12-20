@@ -1,0 +1,75 @@
+# Automata
+
+Open-source enterprise automation that will discover business processes, train models, generate workflows, and execute them with human oversight.
+
+## Problem and current status
+Business automation is fragmented across integration tools, manual approvals, and opaque execution systems. Automata aims to bring discovery, intelligence, workflow design, execution, and auditability into one modular platform.
+
+Milestone 1 implements the application and infrastructure foundation. It does not implement discovery, analytics, agents, training, workflow execution, authentication, or authorization. Do not expose this foundation directly to enterprise traffic.
+
+## Architecture and stack
+A modular monolith: Next.js + TypeScript + Tailwind frontend → versioned FastAPI API → PostgreSQL via SQLAlchemy/psycopg and Redis. Python 3.12, Alembic, uv, Pytest, Ruff, mypy, Docker Compose, GitHub Actions. Domain directories reserve future boundaries without pretending to implement them. See [architecture](docs/architecture.md).
+
+## Installation
+Install Python 3.12, uv, Node.js 24, and Docker with Compose. Images support ARM64 and AMD64; no architecture is forced.
+
+```sh
+cp .env.example .env
+# Replace the example database password; URL-encode it in DATABASE_URL.
+docker compose up --build --wait
+```
+
+Open http://localhost:3000 and API docs at http://localhost:8000/docs. The migration job must succeed before the backend starts. Database and Redis data persist in named volumes. `docker compose down` preserves them; `docker compose down -v` deletes them.
+
+## Local development
+```sh
+docker compose up -d postgres redis
+cd apps/backend
+uv sync --frozen --python 3.12
+# Root .env is not automatically loaded from this directory:
+# export DATABASE_URL and REDIS_URL for nondefault credentials.
+uv run alembic upgrade head
+uv run uvicorn app.main:app --reload
+```
+
+In another terminal:
+```sh
+cd apps/frontend
+npm ci
+npm run dev
+```
+
+`NEXT_PUBLIC_API_URL` defaults to http://localhost:8000 and is set at frontend build time. `CORS_ORIGINS` is a JSON list of explicit browser origins. GET `/api/v1/health` is liveness; GET `/api/v1/readiness` executes `SELECT 1` and Redis `PING`, returning 503 if either fails. No dependency credentials or error details are returned. Interactive API documentation is available at `/docs`.
+
+## Testing
+```sh
+cd apps/backend
+uv run pytest -m 'not integration'
+RUN_INTEGRATION=1 uv run pytest -m integration
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy app
+uv run alembic upgrade head
+```
+
+```sh
+cd apps/frontend
+npm run lint
+npm run typecheck
+npm run build
+```
+
+```sh
+docker compose up --build --wait --wait-timeout 240
+curl --fail http://localhost:8000/api/v1/readiness
+```
+
+CI runs these quality gates, real service connectivity, migrations, and a full Compose smoke test. Lockfiles are committed; use `uv sync --frozen` and `npm ci` for reproducibility. Never commit `.env` or enterprise data.
+
+## Verified local results
+Python 3.12.14: 10 backend tests passed, one live integration test skipped. Frontend lint, TypeScript check, and production build passed. Docker is not installed locally; live connectivity, migration execution, and Compose verification await CI. One upstream Starlette/httpx deprecation warning is present. See [milestone evidence](docs/milestones/01-foundation.md).
+
+## Roadmap
+See [roadmap](docs/roadmap.md). Milestone 2 requires explicit approval and will need agreed authentication, tenancy, integration scope, and data handling requirements.
+
+MIT licensed. Repository: https://github.com/anoushkawayangankar/Automata
