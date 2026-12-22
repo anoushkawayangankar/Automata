@@ -26,13 +26,13 @@ Modular monolith: Next.js/TypeScript/Tailwind dashboard → FastAPI versioned RE
 Python 3.12 target; FastAPI, Pydantic Settings, SQLAlchemy, Alembic, psycopg, Redis, Faker and NumPy; Next.js, React, TypeScript and Tailwind; uv/npm lockfiles; Pytest, Ruff, strict mypy, ESLint and TypeScript checks; Docker/Compose and GitHub Actions. Node 24 is configured for the frontend. PostgreSQL 17 and Redis 7 are used by Compose/CI. See [architecture](../architecture.md) and [simulation guide](../simulation-engine.md) for mechanics and operating limits.
 
 ## Fourteen-milestone planning map
-Only the first two milestone definitions are established and completed. Before this context work, [the roadmap](../roadmap.md) contained six broad stages, not fourteen approved milestones. Rows 3–14 below are a proposed expansion of its process-intelligence, workflow, agents/ML and hardening stages, provided to make the requested fourteen-part plan explicit. Their names, order and acceptance criteria require user approval; this document authorizes no implementation.
+The first three milestone definitions are established and completed. Before this context work, [the roadmap](../roadmap.md) contained six broad stages, not fourteen approved milestones. Rows 4–14 below remain a proposed expansion of its process-intelligence, workflow, agents/ML and hardening stages, provided to make the requested fourteen-part plan explicit. Their names, order and acceptance criteria require user approval; this document authorizes no implementation.
 
 | # | Milestone | Status / intended outcome |
 |---|---|---|
 | 1 | Project Foundation | Completed: monorepo, API readiness, application shell, infrastructure and CI. |
 | 2 | Enterprise Simulation Engine | Completed: fictional tenant-aware ERP, deterministic records/events, anomaly ground truth and dashboard. |
-| 3 | Enterprise Data Ingestion Engine | Authorized 2026-12-22: simulated/CSV/JSON/webhook ingestion, canonical events, validation, quarantine, deduplication and recovery. No process mining. |
+| 3 | Enterprise Data Ingestion Engine | Completed and released as v0.3.0 after authorization on 2026-12-22: simulated/CSV/JSON/webhook ingestion, canonical events, validation, quarantine, deduplication and recovery. No process mining. |
 | 4 | Enterprise Identity and Access | Proposed prerequisite for enterprise exposure: authenticated users, tenant membership, authorization and secret handling. |
 | 5 | Integration Framework | Proposed connector contracts, controlled credentials, ingestion reliability and first approved external integration. |
 | 6 | Automation Studio | Proposed workflow representation, editor, validation and versioning. |

@@ -10,4 +10,4 @@
 Milestones 1–3 are authorized; Milestone 3 is the ingestion engine, superseding its earlier proposed process-intelligence scope. Milestone 4 remains unapproved. Later milestone scope and acceptance criteria require user approval.
 
 ## Planning granularity
-The six stages above are the established historical roadmap. [PROJECT_CONTEXT.md](context/PROJECT_CONTEXT.md#fourteen-milestone-planning-map) expands them into a proposed fourteen-milestone planning map at the user’s request. Only Milestones 1–2 have approved implementations; the expansion does not authorize later work or imply that fourteen milestones were previously agreed. Persistent context maintenance is not a new product milestone.
+The six stages above are the established historical roadmap. [PROJECT_CONTEXT.md](context/PROJECT_CONTEXT.md#fourteen-milestone-planning-map) expands them into a proposed fourteen-milestone planning map at the user’s request. Milestones 1–3 have approved implementations; the expansion does not authorize later work or imply that fourteen milestones were previously agreed. Persistent context maintenance is not a new product milestone.
