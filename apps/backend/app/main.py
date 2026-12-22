@@ -12,6 +12,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.responses import Response
 
 from app.config import get_settings
+from app.ingestion.api import router as ingestion_router
 from app.resources import Resources
 from app.simulation.api import router as simulation_router
 
@@ -106,3 +107,4 @@ def readiness(request: Request) -> JSONResponse:
 
 app.include_router(router)
 app.include_router(simulation_router)
+app.include_router(ingestion_router)
