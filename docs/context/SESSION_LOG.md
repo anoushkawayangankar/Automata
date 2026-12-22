@@ -28,3 +28,5 @@ Chronological, concise, append-only development memory. Entries before context c
 - Baseline commits: dbb341f (ingestion backend), 45f4486 (dashboard). Final evidence/release refs are verified after completing CI. No secrets stored; Milestone 4 not begun.
 
 Initial ingestion [CI run 51102611365](https://github.com/anoushkawayangankar/Automata/actions/runs/51102611365) passed backend (including PostgreSQL concurrent idempotency), frontend and Compose jobs, with migration round trips. Additional incremental-source/timezone tests and structured quarantine error codes are included in the final verification commit.
+
+Final application CI [51103299533](https://github.com/anoushkawayangankar/Automata/actions/runs/51103299533) passed 35 backend tests plus backend/frontend quality, migration round trip and Compose. Application commit 4c20e6c895705dd4d38eb6c10ef98aeabab7059c was verified remotely; annotated v0.3.0 was published and its peeled target matched that commit. Follow-up context-evidence commit changes documentation only; identify its hash in Git history.
