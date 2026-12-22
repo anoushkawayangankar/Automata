@@ -20,3 +20,11 @@ Chronological, concise, append-only development memory. Entries before context c
 - Checks: documentation links and required sections, all 14 planning rows, Git references, whitespace and secret-pattern review are checked before commit. Runtime tests/builds are not rerun for this documentation-only change; application results above are explicitly historical. Release CI and remote refs are rechecked this session.
 - Publication: this entry belongs to the commit titled `docs: establish persistent project context and development memory`; locate its hash with `git log --all --grep='^docs: establish persistent project context and development memory$'`. Push verification is performed after commit; do not infer later remote/CI state from this entry alone.
 - Remaining work: await explicit Milestone 3 approval and agree scope/acceptance criteria. Production access, durable workers, real integrations and ML remain unimplemented.
+
+## 2026-12-22 · Milestone 3 ingestion
+- Restored context/source/schema/history; prior CI 50638437664 successful; original 20 tests passed/two live skips. User scope supersedes proposed Process Intelligence: ingestion only, no process mining.
+- Added four adapters, canonical schema 1.0, normalization, quarantine, database-backed idempotent batches/checkpoints, manual recovery, scoped APIs and Integrations UI.
+- Local suite 32 passed/three live skips; lint/format/mypy and frontend lint/types/build passed. Benchmark initially exposed non-JSON datetime values in staged simulation records; fixed adapter/benchmark serialization before measuring. PostgreSQL concurrency/migration/Compose verification runs in CI.
+- Baseline commits: dbb341f (ingestion backend), 45f4486 (dashboard). Final evidence/release refs are verified after completing CI. No secrets stored; Milestone 4 not begun.
+
+Initial ingestion [CI run 51102611365](https://github.com/anoushkawayangankar/Automata/actions/runs/51102611365) passed backend (including PostgreSQL concurrent idempotency), frontend and Compose jobs, with migration round trips. Additional incremental-source/timezone tests and structured quarantine error codes are included in the final verification commit.

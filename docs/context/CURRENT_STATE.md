@@ -1,6 +1,6 @@
 # Current state
 
-Last reviewed: 2026-12-20. Current development baseline: **Milestone 2 complete; Milestone 3 not authorized**. This session adds documentation-only persistent context.
+Last reviewed: 2026-12-22. Current development baseline: **Milestone 3 ingestion authorized and implemented; final release verification in progress**. Milestone 4 is not authorized.
 
 ## Verified revision and release
 Latest verified application commit: `25db6b2da87eea995b11d2b94c4afa6d00ebb64a`, release `v0.2.0` (annotated tag; its peeled target is that commit). Previous release: `v0.1.0` at `58c45ef1b3eb5ada671391d06fc0ad4b933c5283`. Application baseline and release evidence remain stable anchors; the context-maintenance commit is identified by `git log -1` after publication, rather than embedding its own impossible self-referential hash here. Recheck remote refs and CI at session start.
@@ -46,3 +46,8 @@ Committed [benchmark evidence](../../benchmarks/milestone-02-default.json): seed
 - Polymorphic event/label entity IDs are not SQL foreign keys; validation covers event entity references. Small profiles may contain only one repeated-transaction candidate. Labels are separate, but later ML still needs temporal/case leakage controls.
 - Historical local environment lacked Docker/PostgreSQL/Redis binaries; infrastructure checks ran in CI. Native ARM64 container execution remains unverified.
 - Nonfatal upstream Starlette/httpx and GitHub action-runtime deprecation warnings. No additional confirmed runtime regression is established by this documentation review.
+
+## Milestone 3 additions
+app/ingestion contains connector protocol/adapters, canonical schema, mapping/UTC normalization, validation, five database models, pipeline, APIs and benchmark script. Integrations is now functional. Migration head is 0003. API prefix /api/v1/ingestion provides types, connectors/test/upload/webhook/corrections/jobs, job status/retry, events/export, statistics and quarantine. See ingestion-engine.md for exact endpoints/limits and milestone-03-ingestion.json for measured results. Local verification: 32 passed/three live skips; strict backend quality and frontend lint/types/build passed. Live concurrency/migrations/Compose await final CI. The earlier v0.2.0 evidence remains historical, not the latest ingestion release.
+
+Initial ingestion [CI run 51102611365](https://github.com/anoushkawayangankar/Automata/actions/runs/51102611365) passed backend (including PostgreSQL concurrent idempotency), frontend and Compose jobs, with migration round trips. Additional incremental-source/timezone tests and structured quarantine error codes are included in the final verification commit.

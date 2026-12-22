@@ -81,3 +81,6 @@ Milestone 2 verification: 20 local tests passed (two live checks deferred), stri
 
 ## Resuming development
 Read [AGENTS.md](AGENTS.md) and all [project context files](docs/context/PROJECT_CONTEXT.md), beginning with [current state](docs/context/CURRENT_STATE.md). [Decisions](docs/context/DECISIONS.md), [session history](docs/context/SESSION_LOG.md) and [next steps](docs/context/NEXT_STEPS.md) preserve evidence and pending work independently of conversation history. Only Milestones 1–2 are complete; later work requires approval.
+
+## Enterprise Data Ingestion (Milestone 3)
+The Integrations panel supports simulated enterprise events, CSV, JSON and authenticated inbound webhooks. See [ingestion guide](docs/ingestion-engine.md), [connector contract](docs/connector-interface.md) and [milestone evidence](docs/milestones/03-data-ingestion.md). APIs use the existing opt-in development bearer key and tenant scope. Run `uv run python -m app.ingestion.benchmark` from apps/backend for reproducible local measurements. No real enterprise integration or process mining is implemented.

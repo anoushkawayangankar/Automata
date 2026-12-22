@@ -32,7 +32,7 @@ Only the first two milestone definitions are established and completed. Before t
 |---|---|---|
 | 1 | Project Foundation | Completed: monorepo, API readiness, application shell, infrastructure and CI. |
 | 2 | Enterprise Simulation Engine | Completed: fictional tenant-aware ERP, deterministic records/events, anomaly ground truth and dashboard. |
-| 3 | Process Intelligence | Next candidate from the existing roadmap: scoped event ingestion/validation, process discovery and measured process summaries. Not authorized. |
+| 3 | Enterprise Data Ingestion Engine | Authorized 2026-12-22: simulated/CSV/JSON/webhook ingestion, canonical events, validation, quarantine, deduplication and recovery. No process mining. |
 | 4 | Enterprise Identity and Access | Proposed prerequisite for enterprise exposure: authenticated users, tenant membership, authorization and secret handling. |
 | 5 | Integration Framework | Proposed connector contracts, controlled credentials, ingestion reliability and first approved external integration. |
 | 6 | Automation Studio | Proposed workflow representation, editor, validation and versioning. |
@@ -49,3 +49,6 @@ Security controls must precede exposure even if their proposed milestone is list
 
 ## Long-term goals
 A production-oriented platform that can progress from evidence-based process understanding to controlled intelligent execution; reproducible evaluations rather than fabricated metrics; integration and tenant boundaries suitable for later service extraction when justified; transparent approvals/auditability; maintainable open-source operation and documented recovery. These are targets, not production-readiness claims.
+
+## Requirement update · 2026-12-22
+The user explicitly authorizes Milestone 3 as Enterprise Data Ingestion Engine. This supersedes the earlier proposed Process Intelligence label; later milestone scopes/order still require approval. Milestone 4 is not authorized.

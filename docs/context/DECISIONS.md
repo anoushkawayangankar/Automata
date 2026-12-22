@@ -22,3 +22,9 @@ Preserve entries and append superseding decisions rather than rewriting history.
 | D16 · context maintenance | Preserve the existing six-stage roadmap and mark the requested fourteen-milestone expansion as a proposal. | No repository evidence supports fourteen previously approved milestones; inventing approved scope is prohibited. Milestone 3 and later implementation still require approval. |
 
 Security/implementation constraints: never commit credentials, tokens or enterprise data; never force push or rewrite history; preserve existing runtime behaviour during this documentation task. Record tests as historical or current-session evidence, including skipped checks and blockers. A document cannot contain its own resulting commit hash; use a stable verified application baseline plus Git history to identify subsequent context commits.
+
+## D17–D20 · Milestone 3 (2026-12-22)
+- D17: canonical event storage is separate from the simulation ERP table because simulation-run/employee foreign keys cannot represent arbitrary external records. Reuse field semantics and preserve the simulation API.
+- D18: database job locks, nested unique-identity transactions and atomic checkpoints provide recoverable batches; no Kafka/new infrastructure. In-process scheduling still requires manual retry after interruption.
+- D19: external_event_id is required; hashes compare normalized content and detect changed-source-ID conflicts rather than merging distinct events with identical content.
+- D20: reuse development bearer/tenant configuration for all ingestion routes; webhooks add fresh timestamps and unique durable delivery IDs. Production identity, signed hooks and complete DLP remain deferred. Milestone 3 scope is now ingestion, not process mining.

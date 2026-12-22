@@ -18,3 +18,6 @@ Tenant/run composite database references enforce isolated synthetic snapshots. T
 
 ## Persistent development context
 Version-controlled Markdown in [context/](context/PROJECT_CONTEXT.md) captures requirements, [current state](context/CURRENT_STATE.md), decisions, session history and pending work. Root AGENTS.md makes reading/updating these files mandatory at session boundaries. This is repository-based development memory; no application memory service or next-milestone functionality is added. Source and verified tests take precedence over prose.
+
+## Milestone 3: data ingestion
+The ingestion module implements source adapters, canonical schema normalization, quarantine and transactional batches. Canonical events are distinct from simulation ERP events because external sources cannot satisfy simulation-run/employee references. PostgreSQL job locks plus source-identity uniqueness support retries and concurrent ingestion without Kafka. The Integrations panel uses actual job/event results. See [ingestion architecture](ingestion-engine.md) and [connector interface](connector-interface.md).
