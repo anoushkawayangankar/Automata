@@ -1,0 +1,51 @@
+{
+  "environment": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.14",
+    "database": "SQLite file; local filesystem; not PostgreSQL performance"
+  },
+  "source": "first 5000 timestamp-sorted events from default seed-42 simulation",
+  "runs": [
+    {
+      "batch_size": 100,
+      "pass": "first",
+      "seconds": 19.661,
+      "records_per_second": 254.3,
+      "accepted": 5000,
+      "rejected": 0,
+      "duplicates": 0,
+      "peak_python_bytes": 11019435
+    },
+    {
+      "batch_size": 100,
+      "pass": "repeat",
+      "seconds": 15.112,
+      "records_per_second": 330.87,
+      "accepted": 0,
+      "rejected": 0,
+      "duplicates": 5000,
+      "peak_python_bytes": 10790519
+    },
+    {
+      "batch_size": 500,
+      "pass": "first",
+      "seconds": 16.651,
+      "records_per_second": 300.28,
+      "accepted": 5000,
+      "rejected": 0,
+      "duplicates": 0,
+      "peak_python_bytes": 10925187
+    },
+    {
+      "batch_size": 500,
+      "pass": "repeat",
+      "seconds": 12.204,
+      "records_per_second": 409.71,
+      "accepted": 0,
+      "rejected": 0,
+      "duplicates": 5000,
+      "peak_python_bytes": 10786019
+    }
+  ]
+}

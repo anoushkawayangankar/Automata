@@ -84,8 +84,24 @@ def process(engine: Engine, job_id: str, organization: str) -> None:
                         OverflowError,
                         RecursionError,
                     ) as exc:
+                        codes = {
+                            "Organization mismatch": "organization_mismatch",
+                            "Source ID conflict": "source_id_conflict",
+                            "Naive timestamp": "timezone_required",
+                            "Timestamp must": "invalid_timestamp",
+                            "Record must": "malformed_record",
+                            "Ambiguous or nonexistent": "invalid_local_time",
+                        }
+                        code = next(
+                            (
+                                code
+                                for prefix, code in codes.items()
+                                if str(exc).startswith(prefix)
+                            ),
+                            "invalid_record",
+                        )
                         reasons: list[dict[str, Any]] = [
-                            {"field": "record", "code": "invalid_record"}
+                            {"field": "record", "code": code}
                         ]
                         if isinstance(exc, ValidationError):
                             reasons = [

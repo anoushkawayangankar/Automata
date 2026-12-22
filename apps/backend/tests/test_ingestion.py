@@ -243,3 +243,42 @@ def test_postgres_concurrent_idempotency():
                 session.execute(delete(model).where(column == org))
             session.commit()
         resources.close()
+
+
+def test_simulated_incremental_connector(api):  # noqa: F811
+    from app.ingestion.api import worker
+
+    with patch.object(worker, "submit", side_effect=lambda fn, *args: fn(*args)):
+        identity = api.post(
+            "/api/v1/ingestion/connectors",
+            headers=HEADERS,
+            json={"name": "internal", "kind": "simulated", "run_id": "run"},
+        ).json()["data"]["id"]
+        path = f"/api/v1/ingestion/connectors/{identity}"
+        assert (
+            api.post(path + "/test", headers=HEADERS).json()["data"]["health"]
+            == "healthy"
+        )
+        first = api.post(path + "/jobs", headers=HEADERS)
+        assert first.status_code == 202
+        job = api.get(
+            "/api/v1/ingestion/jobs/" + first.json()["data"]["id"], headers=HEADERS
+        ).json()["data"]
+        assert job["status"] == "completed"
+        assert job["accepted"] > 0 and job["rejected"] == 0
+        second = api.post(path + "/jobs", headers=HEADERS)
+        job = api.get(
+            "/api/v1/ingestion/jobs/" + second.json()["data"]["id"], headers=HEADERS
+        ).json()["data"]
+        assert job["total"] == 0
+
+
+def test_timezone_aliases_and_redaction():
+    from app.ingestion.api import redact
+
+    naive = record() | {"timestamp": "2025-01-02T08:00:00"}
+    normalized, _ = normalize(naive, {}, ORG, "UTC")
+    assert normalized.timestamp.tzinfo == UTC
+    assert redact({"metadata": {"api_key": "never-return"}}) == {
+        "metadata": {"api_key": "[REDACTED]"}
+    }
