@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Simulation from "./simulation";
+import Integrations from "./integrations";
 const sections = [
   "Overview",
   "Enterprise Simulation",
@@ -89,7 +90,9 @@ export default function Home() {
           <p className="mt-4 max-w-2xl text-slate-500 leading-relaxed">
             The foundation for intelligent, accountable business automation.
           </p>
-          {active === "Enterprise Simulation" ? (
+          {active === "Integrations" ? (
+            <Integrations />
+          ) : active === "Enterprise Simulation" ? (
             <Simulation />
           ) : active === "Overview" ? (
             <>
