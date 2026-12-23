@@ -46,3 +46,9 @@ Final review normalized SQL date-filter bounds to UTC before binding, including 
 Audit status is **VERIFIED WITH LIMITATIONS** for both development milestones. See [requirements traceability](../verification/requirements-traceability.md), [pipeline and browser verification](../verification/end-to-end-verification.md) and [security and licensing findings](../verification/security-audit.md). Milestone 5 awaits explicit approval and agreed scope.
 
 Baseline fa441bf matched remote main and v0.4.0. v0.3.0 matched 4c20e6c. Both release CI runs succeeded. Audit reproduced and corrected export, cursor, logging and conformance defects in 30f3fae and follow-up work. Independent bench files are under benchmarks/audit. Browser screenshots and test procedure are linked above.
+
+## 2026-12-23 · Context restoration and Milestone 4.5 planning
+
+- Reviewed AGENTS.md, all context and verification reports, architecture, roadmap and recent history. Local working tree was clean. GitHub confirmed main and v0.4.1 both resolved to 748397165212b38fa36cd4d738cb8362c43ba307. Push-triggered CI runs 51310245097 and 51310691165 succeeded on that commit.
+- Reconciled the current baseline with the patch release and reconfirmed that Milestones 3 and 4 are verified with limitations. The 54 passing tests are historical release CI evidence. No suites or benchmarks were rerun for context restoration.
+- Recorded proposed Milestone 4.5 acceptance criteria. No architectural decisions were adopted and no milestone implementation started.

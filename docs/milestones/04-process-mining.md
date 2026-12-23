@@ -32,3 +32,5 @@ Final timezone regression coverage: SQL bounds normalize to UTC before binding; 
 
 ## Independent Milestones 3 and 4 audit
 Audit status is **VERIFIED WITH LIMITATIONS** for both development milestones. See [requirements traceability](../verification/requirements-traceability.md), [pipeline and browser verification](../verification/end-to-end-verification.md) and [security and licensing findings](../verification/security-audit.md). Milestone 5 awaits explicit approval and agreed scope.
+
+The audited patch tag v0.4.1 resolves to `748397165212b38fa36cd4d738cb8362c43ba307`. Patch CI passed 54 backend tests without failures or skips, including the full PostgreSQL enterprise event pipeline, and all quality, migration and Compose checks. [Patch CI](https://github.com/anoushkawayangankar/Automata/actions/runs/51310245097) · [Milestone 4.5 preparation](../context/NEXT_STEPS.md)

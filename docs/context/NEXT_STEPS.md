@@ -1,12 +1,17 @@
 # Next steps
 
-Milestone 4 Process Mining and Process Intelligence Engine is authorized after successful Milestone 3 verification; implementation and all required CI checks are complete (45 backend tests, all jobs green in CI 51304336032). Release identifier is v0.4.0; verify its remote ref and current HEAD before future work. Do not repeat foundation, simulation, ingestion or completed mining work.
+## Milestone 4.5 · ML Readiness and Reliability
 
-Before Milestone 5: obtain explicit approval and agree actual scope/acceptance criteria rather than inferring it from the proposed fourteen-stage map. No ML training, autonomous agents or recommendation execution is authorized. Plan production identity/tenant membership, durable analysis scheduling/recovery, retention/quotas, deployment-wide resource budgets, representative conformance evaluation and real-source contracts as appropriate to that approved scope. Native ARM64 containers and browser end-to-end interaction remain unverified; local ARM64 numerical benchmarks are not container execution evidence.
+Preparation only. Start from audited v0.4.1, preserve Milestones 3 and 4, and obtain approval of the scope and acceptance criteria before implementation. [Current verified baseline](CURRENT_STATE.md)
 
-Recheck remote HEAD/tags/CI and source before changes. Preserve tenant/run/connector constraints, canonical provenance, label separation, default held-out evaluation and honest scenario semantics. See docs/milestones/04-process-mining.md and benchmarks/milestone-04-process-mining.json for evidence. Existing upstream Starlette/httpx and GitHub action-runtime warnings are nonfatal. The in-process mining worker is not a durable scheduler and may strand an active run after a crash.
+| Proposed work | Candidate acceptance evidence |
+|---|---|
+| Job durability and recovery | Kill and restart a worker after a committed ingestion batch and during an active analysis on PostgreSQL. Verify checkpoints, idempotent recovery, bounded retries, consistent terminal states and release of admission slots. |
+| Resource and operational bounds | Set explicit job deadlines, concurrency and payload/retention limits. Exercise overload and dependency failures and verify existing data and tenant isolation survive. |
+| Reproducible, leakage-aware datasets | Specify a versioned canonical snapshot and provenance contract. Rebuild the same dataset and verify a stable manifest, chronological whole-case splits with zero overlap, prediction-time feature availability and separation of labels from features. |
+| Evaluation coverage | Record case/sampling coverage and omissions. Evaluate a separate time window against the frozen reference and report results by cohort and partial-case policy. |
+| Release and deployment evidence | Extend Chromium checks for job recovery, loading and error paths. Keep real-service CI green and document the boundary between development access and production exposure. |
 
-## Independent Milestones 3 and 4 audit
-Audit status is **VERIFIED WITH LIMITATIONS** for both development milestones. See [requirements traceability](../verification/requirements-traceability.md), [pipeline and browser verification](../verification/end-to-end-verification.md) and [security and licensing findings](../verification/security-audit.md). Milestone 5 awaits explicit approval and agreed scope.
+Before implementation, agree the first dataset and evaluation target, recovery semantics, resource limits and deployment boundary. Production-facing work requires an explicit tenant identity, webhook trust and licensing decision. See the [security audit](../verification/security-audit.md) and [requirements matrix](../verification/requirements-traceability.md).
 
-Before any production-facing work, agree tenant identity, retention, webhook trust, hard resource bounds and analysis crash recovery. Browser verification now covers the main Chromium path. Full state and cross-browser coverage remain open.
+Milestone 5 remains gated on separate approval and agreed acceptance criteria. Model training, autonomous agents and recommendation execution are outside this preparation.
