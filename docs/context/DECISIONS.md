@@ -35,3 +35,8 @@ Security/implementation constraints: never commit credentials, tokens or enterpr
 - D23: default model discovery and evaluation use disjoint whole cases ordered by first observation; saved-model comparisons report overlap. Sampling/trace limits are explicit. No same-log-only metric claims or trained ML models.
 - D24: two justified tables (Analysis, ModelVersion) hold versioned configuration/results and PNML; opportunities remain derived JSON findings. Keep single-worker background execution and tenant admission limits without new infrastructure. Crash recovery/hard timeouts remain operational limitations.
 - D25: scores normalize six configurable observed features; time-saving values are hypothetical elapsed-time scenarios, confidence is heuristic, and no recommendation executes or establishes safety. React Flow visualizes actual graph/model data; layout is cosmetic.
+
+## Independent Milestones 3 and 4 audit
+Audit status is **VERIFIED WITH LIMITATIONS** for both development milestones. See [requirements traceability](../verification/requirements-traceability.md), [pipeline and browser verification](../verification/end-to-end-verification.md) and [security and licensing findings](../verification/security-audit.md). Milestone 5 awaits explicit approval and agreed scope.
+
+D26. Persist pull cursors independently of uploaded records. D27. Preserve the sampled case order through one explicit PM4Py EventLog and report strict fitting cases separately from library token fitness. D28. Contain database exceptions at the HTTP boundary and hide bound values.

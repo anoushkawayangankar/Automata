@@ -24,3 +24,6 @@ The ingestion module implements source adapters, canonical schema normalization,
 
 ## Milestone 4: process mining and intelligence
 app/mining separates canonical log preparation, custom DFG/variants/patterns, PM4Py discovery/conformance, elapsed performance, heuristic opportunities, model serialization and evaluation. Analysis/model-version tables snapshot configuration/results and PNML; derived opportunities remain inside the atomic report. A whole-case discovery/holdout split is the default; explicit saved-model comparisons disclose training-case overlap. See [engine diagram](process-mining-engine.md). Background scheduling remains process-local and development authorization remains unchanged; no new infrastructure or autonomous execution is introduced.
+
+## Independent Milestones 3 and 4 audit
+Audit status is **VERIFIED WITH LIMITATIONS** for both development milestones. See [requirements traceability](verification/requirements-traceability.md), [pipeline and browser verification](verification/end-to-end-verification.md) and [security and licensing findings](verification/security-audit.md). Milestone 5 awaits explicit approval and agreed scope.

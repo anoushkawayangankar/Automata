@@ -55,3 +55,6 @@ The user explicitly authorizes Milestone 3 as Enterprise Data Ingestion Engine. 
 
 ## Requirement update · 2026-12-23
 The user authorizes Milestone 4 Process Mining and Process Intelligence Engine, conditional on verified Milestone 3. The prerequisite passed (CI 51104116208; local 32 regressions passed/three live skips). This supersedes the proposed identity/Automation Studio position for milestone 4; production identity remains a prerequisite before enterprise exposure regardless of future milestone numbering. Process mining now exists; earlier descriptions of it as future scope are historical. Milestone 5 remains unapproved.
+
+## Independent Milestones 3 and 4 audit
+Audit status is **VERIFIED WITH LIMITATIONS** for both development milestones. See [requirements traceability](../verification/requirements-traceability.md), [pipeline and browser verification](../verification/end-to-end-verification.md) and [security and licensing findings](../verification/security-audit.md). Milestone 5 awaits explicit approval and agreed scope.

@@ -11,3 +11,6 @@ Milestones 1–4 are authorized. Milestone 4 supersedes its earlier proposed sco
 
 ## Planning granularity
 The six stages above are the established historical roadmap. [PROJECT_CONTEXT.md](context/PROJECT_CONTEXT.md#fourteen-milestone-planning-map) expands them into a proposed fourteen-milestone planning map at the user’s request. Milestones 1–4 have approved implementations; the expansion does not authorize later work or imply that fourteen milestones were previously agreed. Persistent context maintenance is not a new product milestone.
+
+## Independent Milestones 3 and 4 audit
+Audit status is **VERIFIED WITH LIMITATIONS** for both development milestones. See [requirements traceability](verification/requirements-traceability.md), [pipeline and browser verification](verification/end-to-end-verification.md) and [security and licensing findings](verification/security-audit.md). Milestone 5 awaits explicit approval and agreed scope.

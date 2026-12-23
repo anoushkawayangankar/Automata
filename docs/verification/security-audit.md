@@ -1,0 +1,13 @@
+# Security and licensing review
+
+| Area | Evidence and residual risk |
+|---|---|
+| Authorization | All ingestion and mining business routes use the simulation bearer dependency and environment-selected organization. Unauthorized requests returned 401. Tests cover a real foreign analysis and source-organization mismatches. This supports development access with one shared key and no user-specific RBAC, rotation workflow or database RLS. High limitation for external deployment. |
+| Webhooks | Bearer authentication, a fresh timestamp and unique database delivery receipt were exercised. Identical delivery IDs returned 409. The timestamp and body lack a sender-specific signature and there is no per-connector credential. |
+| Tenant data | Service queries bind organization IDs and SQLAlchemy parameters. Tenant/connector and tenant/model foreign keys constrain relationships. External entity IDs are source-local. Browser tests use fictional data only. |
+| Exposure, limits and input | Health, readiness and OpenAPI docs remain public. Uploads use bounded bodies, CSV/JSON parsing and a tenant job admission cap. Correction JSON and aggregate storage limits remain incomplete. There is no deployment-wide rate limiter or global worker memory budget. Export buffers and job payload retention can grow. |
+| Logs and secrets | Keys come from environment settings as SecretStr and the dashboard keeps the shared key in state. No key was committed. Request logging records method, path and outcome. The audit reproduced driver traceback propagation and fixed SQLAlchemy exception containment plus parameter hiding. Common key-name redaction is partial. Arbitrary raw input and infrastructure logs are outside that guarantee. |
+| Dependencies | npm audit returned zero findings for the scanned lock graph. pip-audit on the installed environment returned one moderate advisory affecting transitive Pillow 13.0.0. GitHub lists no patched version at review. Source inspection found no user image math entry point in these milestone routes. No advisory payload was run. This leaves a dependency tracking item. [Advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) |
+| PM4Py licensing | The pinned Community distribution is AGPL-3.0. Automata's root MIT notice does not resolve obligations for combined distribution or network deployment. Review applicable source and notice obligations or upstream commercial licensing before those uses. The audit makes no legal compliance determination. [PM4Py licensing](https://processintelligence.solutions/pm4py/#licensing) |
+
+Inspection used repository code, dependency scans and controlled authentication/authorization tests. Production identity, resilience and deployment assurance still require separate evidence.
