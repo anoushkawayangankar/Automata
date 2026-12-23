@@ -94,6 +94,9 @@ def normalize(
             if isinstance(raw.get(alias), str):
                 values["external_event_id"] = raw[alias]
                 break
+    for optional in ("actor_id", "department_id"):
+        if values.get(optional) == "":
+            values[optional] = None
     # IDs are required: identical no-ID records can be distinct genuine events.
     event = Canonical.model_validate(values)
     digest = hashlib.sha256(

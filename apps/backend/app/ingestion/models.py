@@ -29,6 +29,7 @@ class Job(Owned, Base):
     connector_id: Mapped[str] = mapped_column(String(36))
     payload: Mapped[list[Any]] = mapped_column(JSON, default=list)
     status: Mapped[str] = mapped_column(String(20), default="pending")
+    source_cursor: Mapped[str | None] = mapped_column(String(200))
     checkpoint: Mapped[int] = mapped_column(Integer, default=0)
     accepted: Mapped[int] = mapped_column(Integer, default=0)
     rejected: Mapped[int] = mapped_column(Integer, default=0)

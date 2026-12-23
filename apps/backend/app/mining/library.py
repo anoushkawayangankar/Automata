@@ -90,13 +90,31 @@ def conformance(
             "reason": "No eligible evaluation cases",
             "total_cases": len(cases),
         }
-    frame = dataframe(selected)
+    from pm4py.objects.log.obj import Event, EventLog, Trace
+
+    log = EventLog(
+        [
+            Trace(
+                [
+                    Event(
+                        {
+                            "concept:name": row["activity"],
+                            "time:timestamp": row["timestamp"],
+                        }
+                    )
+                    for row in trace
+                ],
+                attributes={"concept:name": key},
+            )
+            for key, trace in selected.items()
+        ]
+    )
     diagnostics = pm4py.conformance_diagnostics_token_based_replay(
-        frame, net, initial, final
+        log, net, initial, final
     )
     labels = {t.label for t in net.transitions if t.label is not None}
     deviations = []
-    for key, diagnostic in zip(selected, diagnostics):
+    for key, diagnostic in zip(selected, diagnostics, strict=True):
         unexpected = sorted({r["activity"] for r in selected[key]} - labels)
         if not diagnostic["trace_is_fit"] or unexpected:
             deviations.append(
@@ -115,21 +133,19 @@ def conformance(
         "total_cases": len(cases),
         "omitted_cases": len(cases) - len(selected),
         "sampling": "earliest eligible cases, max 200 events per case; deterministic and bounded",
-        "fitness": pm4py.fitness_token_based_replay(frame, net, initial, final),
+        "fitness": pm4py.fitness_token_based_replay(log, net, initial, final),
         "precision": float(
-            pm4py.precision_token_based_replay(frame, net, initial, final)
+            pm4py.precision_token_based_replay(log, net, initial, final)
         ),
-        "generalization": float(pm4py.generalization_tbr(frame, net, initial, final)),
+        "generalization": float(pm4py.generalization_tbr(log, net, initial, final)),
         "deviating_cases": deviations,
+        "strict_fitting_cases": len(selected) - len(deviations),
+        "strict_fitting_case_fraction": 1 - len(deviations) / len(selected),
         "alignments": {"status": "not_requested"},
     }
     if alignments:
         from pm4py.algo.conformance.alignments.petri_net import algorithm
-        from pm4py.objects.log.util import dataframe_utils
 
-        log = pm4py.convert_to_event_log(
-            dataframe_utils.convert_timestamp_columns_in_df(frame)
-        )
         align = algorithm.apply_log(
             log,
             net,
@@ -142,7 +158,7 @@ def conformance(
             },
         )
         rows: list[dict[str, Any]] = []
-        for key, entry in zip(selected, align):
+        for key, entry in zip(selected, align, strict=True):
             if entry is None:
                 rows.append({"case_id": key, "status": "timeout"})
                 continue

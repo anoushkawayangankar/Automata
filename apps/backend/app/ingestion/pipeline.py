@@ -126,9 +126,15 @@ def process(engine: Engine, job_id: str, organization: str) -> None:
                     job.status = "completed"
                     connector.health = "healthy"
                     # Simulated source cursor advances only when the entire staged page is committed.
-                    if connector.kind == "simulated" and job.payload:
+                    if job.source_cursor:
+                        # Lock and refresh before taking max against another completed pull.
+                        session.refresh(
+                            connector,
+                            attribute_names=["checkpoint"],
+                            with_for_update=True,
+                        )
                         connector.checkpoint = max(
-                            connector.checkpoint, job.payload[-1]["id"]
+                            connector.checkpoint, job.source_cursor
                         )
                     return
     except Exception:  # noqa: BLE001 - worker persists a generic failure without source content

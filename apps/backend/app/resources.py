@@ -14,6 +14,7 @@ class Resources:
         self.engine = create_engine(
             str(settings.database_url),
             pool_pre_ping=True,
+            hide_parameters=True,
             connect_args={"connect_timeout": 3},
         )
         self.redis: Redis = Redis.from_url(

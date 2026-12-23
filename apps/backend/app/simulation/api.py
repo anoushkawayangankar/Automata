@@ -3,6 +3,7 @@ import io
 import json
 import secrets
 from collections.abc import Iterator
+from datetime import UTC
 from typing import Annotated, Any, Literal
 from uuid import uuid4
 
@@ -182,6 +183,8 @@ def export_rows(
         first = True
         for row in rows:
             record = service.serialize(row)
+            if row.timestamp.tzinfo is None:
+                record["timestamp"] = row.timestamp.replace(tzinfo=UTC)
             record["event_id"] = record.pop("id")
             record["metadata"] = record.pop("event_metadata")
             # PM4Py aliases preserve the canonical fields alongside familiar import names.

@@ -63,7 +63,11 @@ def job_view(job: Job) -> dict[str, Any]:
 
 
 def stage(
-    request: Request, connector: Connector, rows: list[Any], session: Session
+    request: Request,
+    connector: Connector,
+    rows: list[Any],
+    session: Session,
+    source_cursor: str | None = None,
 ) -> Job:
     session.scalar(
         select(Organization)
@@ -90,6 +94,7 @@ def stage(
         organization_id=connector.organization_id,
         connector_id=connector.id,
         payload=rows,
+        source_cursor=source_cursor,
     )
     session.add(job)
     session.commit()
@@ -163,7 +168,7 @@ def start(connector_id: str, request: Request, organization: Tenant) -> View:
     with Session(request.app.state.resources.engine, expire_on_commit=False) as session:
         connector = scoped(session, Connector, connector_id, organization)
         try:
-            rows, _ = SOURCES[connector.kind].retrieve(
+            rows, cursor = SOURCES[connector.kind].retrieve(
                 session,
                 organization,
                 connector.configuration,
@@ -172,15 +177,15 @@ def start(connector_id: str, request: Request, organization: Tenant) -> View:
             )
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from None
-        return View(data=job_view(stage(request, connector, rows, session)))
+        return View(data=job_view(stage(request, connector, rows, session, cursor)))
 
 
 async def body(request: Request) -> bytes:
     chunks = bytearray()
     async for chunk in request.stream():
-        chunks.extend(chunk)
-        if len(chunks) > MAX_BYTES:
+        if len(chunks) + len(chunk) > MAX_BYTES:
             raise HTTPException(413, "Payload exceeds 10 MiB")
+        chunks.extend(chunk)
     return bytes(chunks)
 
 
@@ -362,6 +367,10 @@ def export(
     rows = page(request, organization, Event, 10000, 0)
     if rows.total > 10000:
         raise HTTPException(413, "Use paginated events for exports over 10000 records")
+    for row in rows.items:
+        stamp = row["timestamp"]
+        if isinstance(stamp, datetime) and stamp.tzinfo is None:
+            row["timestamp"] = stamp.replace(tzinfo=UTC)
     if format == "json":
         return Response(
             json.dumps(jsonable_encoder(rows.items)), media_type="application/json"
@@ -380,6 +389,8 @@ def export(
                         "'" + value
                         if isinstance(value, str)
                         and value.startswith(("=", "+", "-", "@"))
+                        else json.dumps(value)
+                        if isinstance(value, dict)
                         else value
                     )
                     for key, value in row.items()

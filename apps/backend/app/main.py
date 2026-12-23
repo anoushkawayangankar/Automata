@@ -8,6 +8,7 @@ from uuid import uuid4
 from fastapi import APIRouter, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
 from starlette.responses import Response
 
@@ -44,7 +45,11 @@ async def request_logging(
 ) -> Response:
     request.state.request_id = str(uuid4())
     started = time.monotonic()
-    response = await call_next(request)
+    try:
+        response = await call_next(request)
+    except SQLAlchemyError as exc:
+        # Prevent driver exceptions containing row values from reaching ASGI logs.
+        response = await unexpected_error(request, exc)
     response.headers["X-Request-ID"] = request.state.request_id
     logger.info(
         json.dumps(
