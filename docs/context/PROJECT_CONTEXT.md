@@ -26,7 +26,7 @@ Modular monolith: Next.js/TypeScript/Tailwind dashboard → FastAPI versioned RE
 Python 3.12 target; FastAPI, Pydantic Settings, SQLAlchemy, Alembic, psycopg, Redis, Faker and NumPy; Next.js, React, TypeScript and Tailwind; uv/npm lockfiles; Pytest, Ruff, strict mypy, ESLint and TypeScript checks; Docker/Compose and GitHub Actions. Node 24 is configured for the frontend. PostgreSQL 17 and Redis 7 are used by Compose/CI. See [architecture](../architecture.md) and [simulation guide](../simulation-engine.md) for mechanics and operating limits.
 
 ## Fourteen-milestone planning map
-The first four milestone definitions are now established; Milestone 4 is implemented with verification tracked in CURRENT_STATE.md. Before this context work, [the roadmap](../roadmap.md) contained six broad stages, not fourteen approved milestones. Rows 5–14 below remain a proposed expansion of its process-intelligence, workflow, agents/ML and hardening stages, provided to make the requested fourteen-part plan explicit. Their names, order and acceptance criteria require user approval; this document authorizes no implementation.
+The first four milestone definitions are now established; Milestone 4 is complete with passing implementation CI; release identifier v0.4.0 and verification are tracked in CURRENT_STATE.md. Before this context work, [the roadmap](../roadmap.md) contained six broad stages, not fourteen approved milestones. Rows 5–14 below remain a proposed expansion of its process-intelligence, workflow, agents/ML and hardening stages, provided to make the requested fourteen-part plan explicit. Their names, order and acceptance criteria require user approval; this document authorizes no implementation.
 
 | # | Milestone | Status / intended outcome |
 |---|---|---|
