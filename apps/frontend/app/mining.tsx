@@ -463,7 +463,18 @@ export default function Mining() {
                   }}
                 />
               </label>
-              <label className="block">Minimum displayed transition probability<input type="number" min="0" max="1" step="0.05" className={input} value={probability} onChange={e=>setProbability(Number(e.target.value))}/></label>
+              <label className="block">
+                Minimum displayed transition probability
+                <input
+                  type="number"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  className={input}
+                  value={probability}
+                  onChange={(e) => setProbability(Number(e.target.value))}
+                />
+              </label>
               {!data ? (
                 <p>Loading analysis results…</p>
               ) : view === "graph" ? (
@@ -513,8 +524,7 @@ export default function Mining() {
                       </button>
                     ))}
                   {typeof data.total === "number" && (
-                    {view === "variants" && <div><label>Reference variant ID<input className={input} value={variantReference} onChange={e=>setVariantReference(e.target.value)}/></label>{variants.map(v=><button className="mr-3 text-sm" key={String(v.id)} disabled={!variantReference} onClick={()=>{void request(`/analyses/${run.id}/variants/${encodeURIComponent(variantReference)}/compare/${v.id}`).then(r=>r.json()).then(r=>setInspection(r.data)).catch(e=>setError(String(e)));}}>Compare with {String(v.id)}</button>)}</div>}
-              <div className="flex gap-4">
+                    <div className="flex gap-4">
                       <button
                         disabled={!offset}
                         onClick={() => setOffset(Math.max(0, offset - 30))}
@@ -535,7 +545,35 @@ export default function Mining() {
                   )}
                 </>
               )}
-              {view === "variants" && <div><label>Reference variant ID<input className={input} value={variantReference} onChange={e=>setVariantReference(e.target.value)}/></label>{variants.map(v=><button className="mr-3 text-sm" key={String(v.id)} disabled={!variantReference} onClick={()=>{void request(`/analyses/${run.id}/variants/${encodeURIComponent(variantReference)}/compare/${v.id}`).then(r=>r.json()).then(r=>setInspection(r.data)).catch(e=>setError(String(e)));}}>Compare with {String(v.id)}</button>)}</div>}
+              {view === "variants" && (
+                <div>
+                  <label>
+                    Reference variant ID
+                    <input
+                      className={input}
+                      value={variantReference}
+                      onChange={(e) => setVariantReference(e.target.value)}
+                    />
+                  </label>
+                  {variants.map((v) => (
+                    <button
+                      className="mr-3 text-sm"
+                      key={String(v.id)}
+                      disabled={!variantReference}
+                      onClick={() => {
+                        void request(
+                          `/analyses/${run.id}/variants/${encodeURIComponent(variantReference)}/compare/${v.id}`,
+                        )
+                          .then((r) => r.json())
+                          .then((r) => setInspection(r.data))
+                          .catch((e) => setError(String(e)));
+                      }}
+                    >
+                      Compare with {String(v.id)}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className="flex gap-4">
                 <button onClick={() => void download("pnml")}>
                   Export PNML model
