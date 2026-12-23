@@ -7,7 +7,7 @@ from test_simulation import HEADERS, ORG, api, engine  # noqa: F401
 
 from app.mining.discovery import dfg, stats, variants
 from app.mining.engine import analyze, execute
-from app.mining.library import conformance, load
+from app.mining.library import conformance, discover, load
 from app.mining.models import Analysis
 from app.mining.opportunities import score
 from app.mining.patterns import contiguous
@@ -191,6 +191,9 @@ def test_process_api_tenant_scope_exports_and_variants(api):  # noqa: F811
         status = api.get(path, headers=HEADERS).json()["data"]
         assert status["status"] == "completed", status
         assert api.get(path + "/graph", headers=HEADERS).json()["data"]["edges"]
+        assert not api.get(path + "/graph?min_frequency=9999", headers=HEADERS).json()[
+            "data"
+        ]["edges"]
         variant = api.get(path + "/variants", headers=HEADERS).json()["data"]["items"][
             0
         ]
@@ -206,3 +209,122 @@ def test_process_api_tenant_scope_exports_and_variants(api):  # noqa: F811
         assert (
             api.post(path + "/conformance", headers=HEADERS, json={}).status_code == 202
         )
+
+
+def test_multiple_ends_choices_optional_parallel_and_loops():
+    paths = [
+        ["Start", "A", "B", "End"],
+        ["Start", "B", "A", "End"],
+        ["Start", "End"],
+        ["Start", "A", "A", "End"],
+    ]
+    cases, _ = prepare(records(paths), AnalysisConfig())
+    net, initial, final, model, pnml = discover(cases, 0)
+    result = conformance(cases, net, initial, final)
+    assert result["fitness"]["log_fitness"] == 1
+    assert model["process_tree"] and pnml
+    branch, _ = prepare(records([["A", "B"], ["A", "C"], ["A", "A"]]), AnalysisConfig())
+    assert dfg(branch)["end_activities"] == {"B": 1, "C": 1, "A": 1}
+
+
+def test_real_foreign_tenant_is_hidden(api, engine):  # noqa: F811
+    from app.simulation.models import Organization
+
+    with Session(engine) as session:
+        session.add(
+            Organization(id="foreign-mining-org", name="Fictional foreign mining")
+        )
+        session.flush()
+        session.add(
+            Analysis(
+                id="foreign-analysis",
+                organization_id="foreign-mining-org",
+                configuration={},
+                status="completed",
+                results={"secret": "not accessible"},
+            )
+        )
+        session.commit()
+    assert (
+        api.get("/api/v1/mining/analyses/foreign-analysis", headers=HEADERS).status_code
+        == 404
+    )
+    history = api.get("/api/v1/mining/analyses", headers=HEADERS).json()
+    assert not any(row["id"] == "foreign-analysis" for row in history["items"])
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(
+    __import__("os").getenv("RUN_INTEGRATION") != "1", reason="Live PostgreSQL required"
+)
+def test_postgresql_analysis_and_model_roundtrip():
+    from sqlalchemy import delete
+
+    from app.config import Settings
+    from app.ingestion.models import Connector, Event
+    from app.mining.models import ModelVersion
+    from app.resources import Resources
+    from app.simulation.models import Organization
+
+    resources = Resources(Settings())
+    org = "mining-postgres-integration"
+    try:
+        with Session(resources.engine) as session:
+            session.add(
+                Organization(id=org, name="Fictional mining PostgreSQL integration")
+            )
+            session.flush()
+            session.add(
+                Connector(
+                    id="mining-pg-source",
+                    organization_id=org,
+                    name="mining fixture",
+                    kind="json",
+                    configuration={},
+                )
+            )
+            session.flush()
+            for row in records([["A", "B", "C"]] * 6):
+                values = dict(
+                    row,
+                    organization_id=org,
+                    connector_id="mining-pg-source",
+                    content_hash="0" * 64,
+                    source_system="fixture",
+                    schema_version="1.0",
+                    ingested_at=datetime.now(UTC),
+                    event_metadata={},
+                    actor_id=None,
+                )
+                session.add(Event(**values))
+            session.flush()
+            session.add(
+                Analysis(
+                    id="mining-pg-analysis",
+                    organization_id=org,
+                    configuration=AnalysisConfig(
+                        connector_id="mining-pg-source"
+                    ).model_dump(mode="json"),
+                )
+            )
+            session.commit()
+        execute(resources.engine, "mining-pg-analysis", org)
+        with Session(resources.engine) as session:
+            run = session.get(Analysis, "mining-pg-analysis")
+            assert run.status == "completed", run.error
+            assert run.results["dfg_matches_pm4py"]
+            assert run.results["conformance"]["fitness"]["log_fitness"] == 1
+            from sqlalchemy import select
+
+            saved = session.scalar(
+                select(ModelVersion).where(ModelVersion.analysis_id == run.id)
+            )
+            assert "<pnml" in saved.pnml
+            assert load(saved.pnml)
+    finally:
+        with Session(resources.engine) as session:
+            for model in (ModelVersion, Analysis, Event, Connector, Organization):
+                column = model.id if model is Organization else model.organization_id
+                session.execute(delete(model).where(column == org))
+            session.commit()
+        resources.close()

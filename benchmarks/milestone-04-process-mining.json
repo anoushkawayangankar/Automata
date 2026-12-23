@@ -1,0 +1,968 @@
+{
+  "environment": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.14",
+    "pm4py": "2.7.23.18",
+    "memory": "tracemalloc peak Python allocations, not RSS"
+  },
+  "dataset": "default seed-42 simulation; earliest timestamp-sorted prefixes; boundary cases retained and flagged; labels excluded from input",
+  "runs": [
+    {
+      "events": 1000,
+      "cases": 178,
+      "partial_cases": 169,
+      "activities": 18,
+      "transitions": 19,
+      "variants": 26,
+      "timings": {
+        "preparation_seconds": 0.00943225000082748,
+        "dfg_seconds": 0.01938137500110315,
+        "variants_seconds": 0.008244083997851703,
+        "inductive_miner_seconds": 0.06628700000146637,
+        "conformance_seconds": 0.04230529200140154
+      },
+      "total_seconds": 0.23,
+      "peak_python_bytes": 1766272,
+      "dfg_matches_pm4py": true,
+      "conformance": {
+        "status": "completed",
+        "evaluated_cases": 36,
+        "total_cases": 36,
+        "omitted_cases": 0,
+        "sampling": "earliest eligible cases, max 200 events per case; deterministic and bounded",
+        "fitness": {
+          "perc_fit_traces": 61.111111111111114,
+          "average_trace_fitness": 0.7638888888888888,
+          "log_fitness": 0.904109589041096,
+          "percentage_of_fitting_traces": 61.111111111111114
+        },
+        "precision": 0.9292929292929293,
+        "generalization": 0.1797689752334347,
+        "deviating_cases": [
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'PROC-002534')",
+            "fitness": 0.5,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'PROC-002005')",
+            "fitness": 0.5,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'PROC-003865')",
+            "fitness": 0.5,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'REJECT-000635')",
+            "fitness": 0.5,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'PROC-003770')",
+            "fitness": 0.5,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'PROC-003282')",
+            "fitness": 0.5,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'REJECT-001285')",
+            "fitness": 0.5,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'SALE-002116')",
+            "fitness": 0.5,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [
+              "Inventory issued",
+              "Sales order created"
+            ],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'SALE-004613')",
+            "fitness": 1.0,
+            "missing_tokens": 0,
+            "remaining_tokens": 0,
+            "unexpected_activities": [
+              "Inventory issued",
+              "Sales order created",
+              "Sales order fulfilled"
+            ],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'PROC-001600')",
+            "fitness": 0.5,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'PROC-001165')",
+            "fitness": 0.5,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'SALE-000895')",
+            "fitness": 1.0,
+            "missing_tokens": 0,
+            "remaining_tokens": 0,
+            "unexpected_activities": [
+              "Sales order created"
+            ],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'PROC-001986')",
+            "fitness": 0.5,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'PROC-001662')",
+            "fitness": 0.0,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'PROC-000852')",
+            "fitness": 0.0,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'PROC-000332')",
+            "fitness": 0.0,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          }
+        ],
+        "alignments": {
+          "status": "not_requested"
+        },
+        "evaluation_scope": "held-out cases by first observed timestamp",
+        "overlapping_training_cases": 0
+      },
+      "top_bottlenecks": [
+        {
+          "source": "Purchase order sent",
+          "target": "Goods received",
+          "frequency": 66,
+          "probability": 1.0,
+          "elapsed_seconds": {
+            "mean": 172800.0,
+            "median": 172800.0,
+            "p90": 172800.0,
+            "p95": 172800.0,
+            "total": 11404800.0
+          },
+          "share_of_case_elapsed": 0.2553191489361702
+        },
+        {
+          "source": "Purchase request reviewed",
+          "target": "Purchase request approved",
+          "frequency": 148,
+          "probability": 0.9673202614379085,
+          "elapsed_seconds": {
+            "mean": 48527.02702702703,
+            "median": 46800.0,
+            "p90": 82800.0,
+            "p95": 86400.0,
+            "total": 7182000.0
+          },
+          "share_of_case_elapsed": 0.1607833655705996
+        },
+        {
+          "source": "Purchase request created",
+          "target": "Purchase request reviewed",
+          "frequency": 164,
+          "probability": 1.0,
+          "elapsed_seconds": {
+            "mean": 42936.58536585366,
+            "median": 39600.0,
+            "p90": 75600.0,
+            "p95": 82800.0,
+            "total": 7041600.0
+          },
+          "share_of_case_elapsed": 0.1576402321083172
+        },
+        {
+          "source": "Purchase request approved",
+          "target": "Purchase order created",
+          "frequency": 133,
+          "probability": 1.0,
+          "elapsed_seconds": {
+            "mean": 42929.32330827068,
+            "median": 43200.0,
+            "p90": 75600.0,
+            "p95": 79200.0,
+            "total": 5709600.0
+          },
+          "share_of_case_elapsed": 0.1278207607994842
+        },
+        {
+          "source": "Purchase order created",
+          "target": "Purchase order sent",
+          "frequency": 121,
+          "probability": 1.0,
+          "elapsed_seconds": {
+            "mean": 42307.438016528926,
+            "median": 43200.0,
+            "p90": 72000.0,
+            "p95": 75600.0,
+            "total": 5119200.0
+          },
+          "share_of_case_elapsed": 0.11460348162475822
+        }
+      ],
+      "top_opportunities": [
+        {
+          "candidate_type": "activity",
+          "activity": "Purchase request reviewed",
+          "score": 64.10753954622042,
+          "affected_cases": 164,
+          "features": {
+            "frequency": 0.9371428571428572,
+            "repetition": 0.0,
+            "standardization": 0.3353658536585366,
+            "waiting": 0.573943661971831,
+            "exceptions": 1.0,
+            "rework": 1.0
+          },
+          "evidence": {
+            "frequency": 164,
+            "repeated_occurrences": 0,
+            "exceptions": 0,
+            "distinct_variants": 22,
+            "incoming_elapsed_seconds": 7041600.0
+          },
+          "hypothetical_savings_seconds": 1760400.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        },
+        {
+          "candidate_type": "activity",
+          "activity": "Purchase request approved",
+          "score": 63.37872052132615,
+          "affected_cases": 148,
+          "features": {
+            "frequency": 0.8457142857142858,
+            "repetition": 0.0,
+            "standardization": 0.3716216216216216,
+            "waiting": 0.585387323943662,
+            "exceptions": 1.0,
+            "rework": 1.0
+          },
+          "evidence": {
+            "frequency": 148,
+            "repeated_occurrences": 0,
+            "exceptions": 0,
+            "distinct_variants": 19,
+            "incoming_elapsed_seconds": 7182000.0
+          },
+          "hypothetical_savings_seconds": 1795500.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        },
+        {
+          "candidate_type": "activity",
+          "activity": "Purchase order created",
+          "score": 60.64849035734877,
+          "affected_cases": 133,
+          "features": {
+            "frequency": 0.76,
+            "repetition": 0.0,
+            "standardization": 0.41353383458646614,
+            "waiting": 0.4653755868544601,
+            "exceptions": 1.0,
+            "rework": 1.0
+          },
+          "evidence": {
+            "frequency": 133,
+            "repeated_occurrences": 0,
+            "exceptions": 0,
+            "distinct_variants": 18,
+            "incoming_elapsed_seconds": 5709600.0
+          },
+          "hypothetical_savings_seconds": 1427400.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        },
+        {
+          "candidate_type": "recurring_workflow",
+          "activity": "Workflow v2",
+          "variant_id": "v2",
+          "sequence": [
+            "Purchase request created",
+            "Purchase request reviewed",
+            "Purchase request approved",
+            "Purchase order created",
+            "Purchase order sent"
+          ],
+          "score": 59.940826318199434,
+          "affected_cases": 55,
+          "features": {
+            "frequency": 1.0,
+            "repetition": 0.0,
+            "standardization": 0.3089887640449438,
+            "waiting": 0.287460815047022,
+            "exceptions": 1.0,
+            "rework": 1.0
+          },
+          "evidence": {
+            "frequency": 55,
+            "case_elapsed_seconds": {
+              "mean": 180065.45454545456,
+              "median": 180000.0,
+              "p90": 238320.0,
+              "p95": 248400.0,
+              "total": 9903600.0
+            },
+            "repeated_activities": 0,
+            "exceptions": 0
+          },
+          "hypothetical_savings_seconds": 2475900.0,
+          "scenario_assumption": "Hypothetical reduction of observed whole-case elapsed time, not measured labor savings; overlapping candidates must not be summed",
+          "confidence": "low",
+          "explanation": "Weighted observed variant recurrence, case share, elapsed duration and exception/rework complements; no execution or autonomy approval"
+        },
+        {
+          "candidate_type": "activity",
+          "activity": "Goods received",
+          "score": 59.79220779220779,
+          "affected_cases": 66,
+          "features": {
+            "frequency": 0.4057142857142857,
+            "repetition": 0.07042253521126761,
+            "standardization": 0.18181818181818182,
+            "waiting": 1.0,
+            "exceptions": 1.0,
+            "rework": 0.9295774647887324
+          },
+          "evidence": {
+            "frequency": 71,
+            "repeated_occurrences": 5,
+            "exceptions": 0,
+            "distinct_variants": 16,
+            "incoming_elapsed_seconds": 12268800.0
+          },
+          "hypothetical_savings_seconds": 3067200.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        }
+      ],
+      "evaluation_only_delay_groups": {
+        "unlabelled/Purchase request approved": {
+          "observations": 139,
+          "mean_elapsed_seconds": 48820.14388489209
+        },
+        "unlabelled/Goods received": {
+          "observations": 68,
+          "mean_elapsed_seconds": 172800.0
+        },
+        "supplier_delivery_delay/Purchase request approved": {
+          "observations": 2,
+          "mean_elapsed_seconds": 34200.0
+        }
+      }
+    },
+    {
+      "events": 10000,
+      "cases": 1296,
+      "partial_cases": 199,
+      "activities": 23,
+      "transitions": 31,
+      "variants": 46,
+      "timings": {
+        "preparation_seconds": 0.159254083999258,
+        "dfg_seconds": 0.13220845800242387,
+        "variants_seconds": 0.02477516599901719,
+        "inductive_miner_seconds": 0.11183474999415921,
+        "conformance_seconds": 0.15506074999575503
+      },
+      "total_seconds": 1.365,
+      "peak_python_bytes": 13807227,
+      "dfg_matches_pm4py": true,
+      "conformance": {
+        "status": "completed",
+        "evaluated_cases": 50,
+        "total_cases": 260,
+        "omitted_cases": 210,
+        "sampling": "earliest eligible cases, max 200 events per case; deterministic and bounded",
+        "fitness": {
+          "perc_fit_traces": 94.0,
+          "average_trace_fitness": 0.9933333333333333,
+          "log_fitness": 0.9939393939393939,
+          "percentage_of_fitting_traces": 94.0
+        },
+        "precision": 0.658102766798419,
+        "generalization": 0.42218324717340017,
+        "deviating_cases": [
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'PROC-000437')",
+            "fitness": 0.8888888888888888,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'SALE-002522')",
+            "fitness": 0.8888888888888888,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          },
+          {
+            "case_id": "('benchmark-org', 'seed42-simulation', 'SALE-001019')",
+            "fitness": 0.8888888888888888,
+            "missing_tokens": 1,
+            "remaining_tokens": 1,
+            "unexpected_activities": [],
+            "interpretation": "Token deficits/remaining tokens can indicate missing activities or ordering deviations; exact missing activities require alignments"
+          }
+        ],
+        "alignments": {
+          "status": "not_requested"
+        },
+        "evaluation_scope": "held-out cases by first observed timestamp",
+        "overlapping_training_cases": 0
+      },
+      "top_bottlenecks": [
+        {
+          "source": "Purchase order sent",
+          "target": "Goods received",
+          "frequency": 626,
+          "probability": 0.9936507936507937,
+          "elapsed_seconds": {
+            "mean": 180529.07348242812,
+            "median": 172800.0,
+            "p90": 172800.0,
+            "p95": 172800.0,
+            "total": 113011200.0
+          },
+          "share_of_case_elapsed": 0.2234210638691586
+        },
+        {
+          "source": "Purchase request reviewed",
+          "target": "Purchase request approved",
+          "frequency": 706,
+          "probability": 0.9737931034482759,
+          "elapsed_seconds": {
+            "mean": 55264.58923512748,
+            "median": 46800.0,
+            "p90": 82800.0,
+            "p95": 86400.0,
+            "total": 39016800.0
+          },
+          "share_of_case_elapsed": 0.07713549599305368
+        },
+        {
+          "source": "Purchase request created",
+          "target": "Purchase request reviewed",
+          "frequency": 739,
+          "probability": 1.0,
+          "elapsed_seconds": {
+            "mean": 42016.23815967524,
+            "median": 39600.0,
+            "p90": 75600.0,
+            "p95": 82800.0,
+            "total": 31050000.0
+          },
+          "share_of_case_elapsed": 0.061385278920473144
+        },
+        {
+          "source": "Purchase request approved",
+          "target": "Purchase order created",
+          "frequency": 688,
+          "probability": 1.0,
+          "elapsed_seconds": {
+            "mean": 44047.67441860465,
+            "median": 43200.0,
+            "p90": 75600.0,
+            "p95": 82800.0,
+            "total": 30304800.0
+          },
+          "share_of_case_elapsed": 0.05991203222638179
+        },
+        {
+          "source": "Purchase order created",
+          "target": "Purchase order sent",
+          "frequency": 671,
+          "probability": 1.0,
+          "elapsed_seconds": {
+            "mean": 44884.64977645306,
+            "median": 46800.0,
+            "p90": 79200.0,
+            "p95": 82800.0,
+            "total": 30117600.0
+          },
+          "share_of_case_elapsed": 0.05954194126941198
+        }
+      ],
+      "top_opportunities": [
+        {
+          "candidate_type": "activity",
+          "activity": "Goods received",
+          "score": 71.64504834874056,
+          "affected_cases": 626,
+          "features": {
+            "frequency": 0.9280958721704394,
+            "repetition": 0.10186513629842181,
+            "standardization": 0.3706070287539936,
+            "waiting": 1.0,
+            "exceptions": 1.0,
+            "rework": 0.8981348637015782
+          },
+          "evidence": {
+            "frequency": 697,
+            "repeated_occurrences": 71,
+            "exceptions": 0,
+            "distinct_variants": 34,
+            "incoming_elapsed_seconds": 125280000.0
+          },
+          "hypothetical_savings_seconds": 31320000.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        },
+        {
+          "candidate_type": "activity",
+          "activity": "Sales order fulfilled",
+          "score": 64.6656405762942,
+          "affected_cases": 517,
+          "features": {
+            "frequency": 0.6884154460719041,
+            "repetition": 0.0,
+            "standardization": 1.0,
+            "waiting": 0.19152298850574712,
+            "exceptions": 1.0,
+            "rework": 1.0
+          },
+          "evidence": {
+            "frequency": 517,
+            "repeated_occurrences": 0,
+            "exceptions": 0,
+            "distinct_variants": 1,
+            "incoming_elapsed_seconds": 23994000.0
+          },
+          "hypothetical_savings_seconds": 5998500.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        },
+        {
+          "candidate_type": "activity",
+          "activity": "Inventory issued",
+          "score": 64.49832477164416,
+          "affected_cases": 529,
+          "features": {
+            "frequency": 0.7043941411451398,
+            "repetition": 0.0,
+            "standardization": 0.9773156899810964,
+            "waiting": 0.1881896551724138,
+            "exceptions": 1.0,
+            "rework": 1.0
+          },
+          "evidence": {
+            "frequency": 529,
+            "repeated_occurrences": 0,
+            "exceptions": 0,
+            "distinct_variants": 2,
+            "incoming_elapsed_seconds": 23576400.0
+          },
+          "hypothetical_savings_seconds": 5894100.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        },
+        {
+          "candidate_type": "activity",
+          "activity": "Sales order created",
+          "score": 61.238715352007716,
+          "affected_cases": 545,
+          "features": {
+            "frequency": 0.725699067909454,
+            "repetition": 0.0,
+            "standardization": 0.9486238532110092,
+            "waiting": 0.0,
+            "exceptions": 1.0,
+            "rework": 1.0
+          },
+          "evidence": {
+            "frequency": 545,
+            "repeated_occurrences": 0,
+            "exceptions": 0,
+            "distinct_variants": 4,
+            "incoming_elapsed_seconds": 0
+          },
+          "hypothetical_savings_seconds": 0.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        },
+        {
+          "candidate_type": "activity",
+          "activity": "Purchase request approved",
+          "score": 59.66880955169265,
+          "affected_cases": 706,
+          "features": {
+            "frequency": 0.9400798934753661,
+            "repetition": 0.0,
+            "standardization": 0.3286118980169972,
+            "waiting": 0.3114367816091954,
+            "exceptions": 1.0,
+            "rework": 1.0
+          },
+          "evidence": {
+            "frequency": 706,
+            "repeated_occurrences": 0,
+            "exceptions": 0,
+            "distinct_variants": 38,
+            "incoming_elapsed_seconds": 39016800.0
+          },
+          "hypothetical_savings_seconds": 9754200.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        }
+      ],
+      "evaluation_only_delay_groups": {
+        "unlabelled/Purchase request approved": {
+          "observations": 646,
+          "mean_elapsed_seconds": 47502.16718266254
+        },
+        "unlabelled/Goods received": {
+          "observations": 648,
+          "mean_elapsed_seconds": 172800.0
+        },
+        "excessive_approval_delay/Purchase request approved": {
+          "observations": 7,
+          "mean_elapsed_seconds": 864000.0
+        },
+        "excessive_approval_delay/Goods received": {
+          "observations": 6,
+          "mean_elapsed_seconds": 172800.0
+        },
+        "supplier_delivery_delay/Purchase request approved": {
+          "observations": 13,
+          "mean_elapsed_seconds": 33230.769230769234
+        },
+        "supplier_delivery_delay/Goods received": {
+          "observations": 2,
+          "mean_elapsed_seconds": 2592000.0
+        }
+      }
+    },
+    {
+      "events": 50000,
+      "cases": 6266,
+      "partial_cases": 166,
+      "activities": 23,
+      "transitions": 31,
+      "variants": 43,
+      "timings": {
+        "preparation_seconds": 0.4706947089944151,
+        "dfg_seconds": 0.7202500830026111,
+        "variants_seconds": 0.08035175000259187,
+        "inductive_miner_seconds": 0.25388424999982817,
+        "conformance_seconds": 0.21744412499538157
+      },
+      "total_seconds": 6.178,
+      "peak_python_bytes": 66618257,
+      "dfg_matches_pm4py": true,
+      "conformance": {
+        "status": "completed",
+        "evaluated_cases": 50,
+        "total_cases": 1254,
+        "omitted_cases": 1204,
+        "sampling": "earliest eligible cases, max 200 events per case; deterministic and bounded",
+        "fitness": {
+          "perc_fit_traces": 100.0,
+          "average_trace_fitness": 1.0,
+          "log_fitness": 1.0,
+          "percentage_of_fitting_traces": 100.0
+        },
+        "precision": 0.78419452887538,
+        "generalization": 0.5960023130972354,
+        "deviating_cases": [],
+        "alignments": {
+          "status": "not_requested"
+        },
+        "evaluation_scope": "held-out cases by first observed timestamp",
+        "overlapping_training_cases": 0
+      },
+      "top_bottlenecks": [
+        {
+          "source": "Purchase order sent",
+          "target": "Goods received",
+          "frequency": 3078,
+          "probability": 0.9909851899549259,
+          "elapsed_seconds": {
+            "mean": 197950.87719298244,
+            "median": 172800.0,
+            "p90": 172800.0,
+            "p95": 172800.0,
+            "total": 609292800.0
+          },
+          "share_of_case_elapsed": 0.23339240035026512
+        },
+        {
+          "source": "Purchase request reviewed",
+          "target": "Purchase request approved",
+          "frequency": 3167,
+          "probability": 0.9732636754763369,
+          "elapsed_seconds": {
+            "mean": 57851.21566150931,
+            "median": 46800.0,
+            "p90": 82800.0,
+            "p95": 86400.0,
+            "total": 183214800.0
+          },
+          "share_of_case_elapsed": 0.07018126909048286
+        },
+        {
+          "source": "Purchase order created",
+          "target": "Purchase order sent",
+          "frequency": 3147,
+          "probability": 1.0,
+          "elapsed_seconds": {
+            "mean": 45871.11534795043,
+            "median": 46800.0,
+            "p90": 79200.0,
+            "p95": 82800.0,
+            "total": 144356400.0
+          },
+          "share_of_case_elapsed": 0.055296380823674614
+        },
+        {
+          "source": "Purchase request created",
+          "target": "Purchase request reviewed",
+          "frequency": 3262,
+          "probability": 1.0,
+          "elapsed_seconds": {
+            "mean": 44199.87737584304,
+            "median": 43200.0,
+            "p90": 79200.0,
+            "p95": 82800.0,
+            "total": 144180000.0
+          },
+          "share_of_case_elapsed": 0.05522880999496666
+        },
+        {
+          "source": "Purchase request approved",
+          "target": "Purchase order created",
+          "frequency": 3151,
+          "probability": 1.0,
+          "elapsed_seconds": {
+            "mean": 44355.061885115836,
+            "median": 43200.0,
+            "p90": 79200.0,
+            "p95": 82800.0,
+            "total": 139762800.0
+          },
+          "share_of_case_elapsed": 0.05353678128425944
+        }
+      ],
+      "top_opportunities": [
+        {
+          "candidate_type": "activity",
+          "activity": "Goods received",
+          "score": 73.3809833225038,
+          "affected_cases": 3078,
+          "features": {
+            "frequency": 1.0,
+            "repetition": 0.10679048171793383,
+            "standardization": 0.4028589993502274,
+            "waiting": 1.0,
+            "exceptions": 1.0,
+            "rework": 0.8932095182820662
+          },
+          "evidence": {
+            "frequency": 3446,
+            "repeated_occurrences": 368,
+            "exceptions": 0,
+            "distinct_variants": 32,
+            "incoming_elapsed_seconds": 672883200.0
+          },
+          "hypothetical_savings_seconds": 168220800.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        },
+        {
+          "candidate_type": "activity",
+          "activity": "Sales order fulfilled",
+          "score": 67.53442087091639,
+          "affected_cases": 2945,
+          "features": {
+            "frequency": 0.8546140452698782,
+            "repetition": 0.0,
+            "standardization": 1.0,
+            "waiting": 0.1974512069851053,
+            "exceptions": 1.0,
+            "rework": 1.0
+          },
+          "evidence": {
+            "frequency": 2945,
+            "repeated_occurrences": 0,
+            "exceptions": 0,
+            "distinct_variants": 1,
+            "incoming_elapsed_seconds": 132861600.0
+          },
+          "hypothetical_savings_seconds": 33215400.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        },
+        {
+          "candidate_type": "activity",
+          "activity": "Inventory issued",
+          "score": 67.49108692167282,
+          "affected_cases": 2959,
+          "features": {
+            "frequency": 0.8586767266395822,
+            "repetition": 0.0,
+            "standardization": 0.9952686718485975,
+            "waiting": 0.1955198168121897,
+            "exceptions": 1.0,
+            "rework": 1.0
+          },
+          "evidence": {
+            "frequency": 2959,
+            "repeated_occurrences": 0,
+            "exceptions": 0,
+            "distinct_variants": 2,
+            "incoming_elapsed_seconds": 131562000.0
+          },
+          "hypothetical_savings_seconds": 32890500.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        },
+        {
+          "candidate_type": "activity",
+          "activity": "Sales order created",
+          "score": 64.207789409993,
+          "affected_cases": 2994,
+          "features": {
+            "frequency": 0.8688334300638422,
+            "repetition": 0.0,
+            "standardization": 0.9836339345357381,
+            "waiting": 0.0,
+            "exceptions": 1.0,
+            "rework": 1.0
+          },
+          "evidence": {
+            "frequency": 2994,
+            "repeated_occurrences": 0,
+            "exceptions": 0,
+            "distinct_variants": 4,
+            "incoming_elapsed_seconds": 0
+          },
+          "hypothetical_savings_seconds": 0.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        },
+        {
+          "candidate_type": "activity",
+          "activity": "Purchase request approved",
+          "score": 59.71429184155654,
+          "affected_cases": 3167,
+          "features": {
+            "frequency": 0.9190365641323274,
+            "repetition": 0.0,
+            "standardization": 0.3915377328702242,
+            "waiting": 0.2722832134908406,
+            "exceptions": 1.0,
+            "rework": 1.0
+          },
+          "evidence": {
+            "frequency": 3167,
+            "repeated_occurrences": 0,
+            "exceptions": 0,
+            "distinct_variants": 36,
+            "incoming_elapsed_seconds": 183214800.0
+          },
+          "hypothetical_savings_seconds": 45803700.0,
+          "scenario_assumption": "Hypothetical 25% reduction of recorded incoming elapsed time; not measured labor savings",
+          "confidence": "low",
+          "explanation": "Weighted normalized recurrence, standardization, elapsed time and exception/rework complements; heuristic only, not authorization for autonomous execution"
+        }
+      ],
+      "evaluation_only_delay_groups": {
+        "unlabelled/Purchase request approved": {
+          "observations": 2907,
+          "mean_elapsed_seconds": 49060.061919504646
+        },
+        "unlabelled/Goods received": {
+          "observations": 3166,
+          "mean_elapsed_seconds": 172800.0
+        },
+        "excessive_approval_delay/Purchase request approved": {
+          "observations": 34,
+          "mean_elapsed_seconds": 868023.5294117647
+        },
+        "excessive_approval_delay/Goods received": {
+          "observations": 36,
+          "mean_elapsed_seconds": 172800.0
+        },
+        "supplier_delivery_delay/Purchase request approved": {
+          "observations": 37,
+          "mean_elapsed_seconds": 47772.97297297297
+        },
+        "supplier_delivery_delay/Goods received": {
+          "observations": 37,
+          "mean_elapsed_seconds": 2265081.081081081
+        }
+      }
+    }
+  ]
+}
