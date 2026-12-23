@@ -43,9 +43,9 @@ def retrieve(
         .where(*conditions)
     )
     if config.start:
-        query = query.where(Event.timestamp >= config.start)
+        query = query.where(Event.timestamp >= config.start.astimezone(UTC))
     if config.end:
-        query = query.where(Event.timestamp < config.end)
+        query = query.where(Event.timestamp < config.end.astimezone(UTC))
     if config.department_id:
         query = query.where(Event.department_id == config.department_id)
     if config.activities:

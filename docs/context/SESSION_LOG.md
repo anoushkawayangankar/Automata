@@ -39,3 +39,5 @@ Final application CI [51103299533](https://github.com/anoushkawayangankar/Automa
 - Final CI/release evidence is appended only after observed verification. No ML training, autonomous execution or M5 work. PM4Py license and worker/evaluation limits are documented.
 
 Final implementation CI [51304336032](https://github.com/anoushkawayangankar/Automata/actions/runs/51304336032) passed all jobs at 4a46435: 45 backend tests including the new PostgreSQL analysis/PNML test; frontend quality/build, migration round trip and Compose smoke checks passed. Initial JSX failure is resolved. Release identifier v0.4.0 is published only after final context-commit verification; resolve containing commit and remote tag via Git. No M5 work.
+
+Final review normalized SQL date-filter bounds to UTC before binding, including SQLite test semantics. An API regression verifies equivalent +05:30 filters, selection limits after filtering, and two explicitly partial boundary cases. This preserves PostgreSQL semantics and fixes test-backend offset handling.

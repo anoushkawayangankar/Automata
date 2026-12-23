@@ -209,6 +209,24 @@ def test_process_api_tenant_scope_exports_and_variants(api):  # noqa: F811
         assert (
             api.post(path + "/conformance", headers=HEADERS, json={}).status_code == 202
         )
+        filtered = api.post(
+            "/api/v1/mining/analyses",
+            headers=HEADERS,
+            json={
+                "start": "2025-01-01T05:30:05+05:30",
+                "end": "2025-01-06T05:30:20+05:30",
+                "max_events": 16,
+            },
+        )
+        assert filtered.status_code == 202
+        filtered_status = api.get(
+            "/api/v1/mining/analyses/" + filtered.json()["data"]["id"], headers=HEADERS
+        ).json()["data"]
+        assert filtered_status["status"] == "completed", filtered_status
+        quality = filtered_status["summary"]["quality"]
+        assert quality["selected_events"] == 16
+        assert quality["filtered_events"] == 2
+        assert len(quality["partial_cases"]) == 2
 
 
 def test_multiple_ends_choices_optional_parallel_and_loops():

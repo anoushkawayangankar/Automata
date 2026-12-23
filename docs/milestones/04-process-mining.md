@@ -27,3 +27,5 @@ Machine-readable per-stage timings, diagnostics, delay groups and top findings: 
 
 ## Final implementation CI and release procedure
 [CI 51304336032](https://github.com/anoushkawayangankar/Automata/actions/runs/51304336032) passed all three jobs on 4a46435d0e22e849d7c43ce11790d29d8548f7fb: 45 backend tests, Ruff/format/mypy, frontend lint/types/build, PostgreSQL model/PNML persistence, existing regressions, Alembic upgrade/downgrade/re-upgrade and Compose readiness. Earlier failed frontend CI is superseded by passing correction/final runs. The final documentation/evidence commit is verified before creating annotated release v0.4.0; remote main/tag hashes and clean status are checked at publication. Resolve exact final context commit/tag targets through Git rather than embedding a self-referential hash here.
+
+Final timezone regression coverage: SQL bounds normalize to UTC before binding; API tests verify +05:30 filters select 16 of 18 events within a max_events=16 cap and report both partial boundary cases.
