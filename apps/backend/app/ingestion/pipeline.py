@@ -124,6 +124,7 @@ def process(engine: Engine, job_id: str, organization: str) -> None:
                 job.checkpoint = end
                 if end == len(job.payload):
                     job.status = "completed"
+                    job.error = None
                     connector.health = "healthy"
                     # Simulated source cursor advances only when the entire staged page is committed.
                     if job.source_cursor:

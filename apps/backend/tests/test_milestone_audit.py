@@ -356,3 +356,117 @@ def test_database_driver_errors_are_contained(api):  # noqa: F811
     assert response.status_code == 500
     assert response.json()["error"] == "internal_server_error"
     assert "sensitive-fixture" not in response.text
+
+
+def test_batch_interruption_rollback_and_retry(api, engine):  # noqa: F811
+    from unittest.mock import patch
+
+    from sqlalchemy import select
+    from sqlalchemy.orm import Session
+
+    from app.ingestion.api import worker
+    from app.ingestion.models import Event
+    from app.ingestion.normalize import normalize
+
+    base = "/api/v1/ingestion"
+    with patch.object(worker, "submit", side_effect=lambda fn, *args: fn(*args)):
+        connector = api.post(
+            base + "/connectors",
+            headers=HEADERS,
+            json={"name": "interruption", "kind": "json", "batch_size": 1},
+        ).json()["data"]["id"]
+
+        def interrupted(row, *args):
+            if row["external_event_id"] == "second":
+                raise RuntimeError("simulated interruption before second commit")
+            return normalize(row, *args)
+
+        with patch("app.ingestion.pipeline.normalize", side_effect=interrupted):
+            response = api.post(
+                f"{base}/connectors/{connector}/upload",
+                headers=HEADERS,
+                json=[record("first"), record("second")],
+            )
+        job_path = f"{base}/jobs/{response.json()['data']['id']}"
+        failed = api.get(job_path, headers=HEADERS).json()["data"]
+        assert (failed["status"], failed["accepted"], failed["checkpoint"]) == (
+            "failed",
+            1,
+            1,
+        )
+        with Session(engine) as session:
+            assert session.scalars(select(Event.external_event_id)).all() == ["first"]
+        assert api.post(job_path + "/retry", headers=HEADERS).status_code == 202
+        completed = api.get(job_path, headers=HEADERS).json()["data"]
+        assert completed["error"] is None
+        assert (
+            completed["status"],
+            completed["accepted"],
+            completed["checkpoint"],
+        ) == ("completed", 2, 2)
+
+
+def test_readiness_reports_each_dependency_failure(api):  # noqa: F811
+    from unittest.mock import patch
+
+    from app.main import app
+
+    resources = app.state.resources
+    for failed in ("database", "redis"):
+        with (
+            patch.object(resources, "database_ping", return_value=True) as database,
+            patch.object(resources, "redis_ping", return_value=True) as redis,
+        ):
+            probe = database if failed == "database" else redis
+            probe.side_effect = ConnectionError("isolated dependency fault")
+            response = api.get("/api/v1/readiness")
+            assert response.status_code == 503
+            assert response.json()["checks"] == {
+                "database": failed != "database",
+                "redis": failed != "redis",
+            }
+
+
+def test_foreign_ingestion_connector_and_job_are_hidden(api, engine):  # noqa: F811
+    from sqlalchemy.orm import Session
+
+    from app.ingestion.models import Connector, Job
+    from app.simulation.models import Organization
+
+    foreign = "foreign-audit-org"
+    with Session(engine) as session:
+        session.add(Organization(id=foreign, name="Fictional foreign audit"))
+        session.flush()
+        session.add(
+            Connector(
+                id="foreign-audit-source",
+                organization_id=foreign,
+                name="foreign audit",
+                kind="json",
+            )
+        )
+        session.flush()
+        session.add(
+            Job(
+                id="foreign-audit-job",
+                organization_id=foreign,
+                connector_id="foreign-audit-source",
+                payload=[],
+            )
+        )
+        session.commit()
+    base = "/api/v1/ingestion"
+    assert api.get(base + "/jobs/foreign-audit-job", headers=HEADERS).status_code == 404
+    assert (
+        api.post(base + "/jobs/foreign-audit-job/retry", headers=HEADERS).status_code
+        == 404
+    )
+    assert (
+        api.post(
+            base + "/connectors/foreign-audit-source/upload",
+            headers=HEADERS,
+            json=[record()],
+        ).status_code
+        == 404
+    )
+    assert api.get(base + "/statistics", headers=HEADERS).json()["connectors"] == 0
