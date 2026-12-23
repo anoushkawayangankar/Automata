@@ -21,3 +21,6 @@ Version-controlled Markdown in [context/](context/PROJECT_CONTEXT.md) captures r
 
 ## Milestone 3: data ingestion
 The ingestion module implements source adapters, canonical schema normalization, quarantine and transactional batches. Canonical events are distinct from simulation ERP events because external sources cannot satisfy simulation-run/employee references. PostgreSQL job locks plus source-identity uniqueness support retries and concurrent ingestion without Kafka. The Integrations panel uses actual job/event results. See [ingestion architecture](ingestion-engine.md) and [connector interface](connector-interface.md).
+
+## Milestone 4: process mining and intelligence
+app/mining separates canonical log preparation, custom DFG/variants/patterns, PM4Py discovery/conformance, elapsed performance, heuristic opportunities, model serialization and evaluation. Analysis/model-version tables snapshot configuration/results and PNML; derived opportunities remain inside the atomic report. A whole-case discovery/holdout split is the default; explicit saved-model comparisons disclose training-case overlap. See [engine diagram](process-mining-engine.md). Background scheduling remains process-local and development authorization remains unchanged; no new infrastructure or autonomous execution is introduced.

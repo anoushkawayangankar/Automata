@@ -1,53 +1,25 @@
 # Current state
 
-Last reviewed: 2026-12-22. Current development baseline: **Milestone 3 ingestion complete and released as v0.3.0**. Milestone 4 is not authorized.
+Reviewed 2026-12-23. **Milestone 4 process intelligence is implemented; final CI/release verification is pending. Milestone 5 is not authorized.**
 
-## Verified revision and release
-Latest verified application commit: `4c20e6c895705dd4d38eb6c10ef98aeabab7059c`, release `v0.3.0` (annotated tag; its peeled target is that commit). Previous application release `v0.2.0` targets `25db6b2da87eea995b11d2b94c4afa6d00ebb64a`. Previous release: `v0.1.0` at `58c45ef1b3eb5ada671391d06fc0ad4b933c5283`. Application baseline and release evidence remain stable anchors; the context-maintenance commit is identified by `git log -1` after publication, rather than embedding its own impossible self-referential hash here. Recheck remote refs and CI at session start.
+## Stable verified baseline and history
+Milestone 3 release v0.3.0 targets 4c20e6c895705dd4d38eb6c10ef98aeabab7059c; its final documentation HEAD c71cdb49c341d16356101264175089664e3a2446 passed CI 51104116208. This session reconfirmed that result and ran the prior local suite: 32 passed/three live skips. v0.2.0 targets 25db6b2; v0.1.0 targets 58c45ef. Resolve the latest context-maintenance commit with git log; do not embed a document's own resulting hash. Target new release is v0.4.0, created only after observed final CI success.
 
-## Implemented functionality
-- Milestone 1: modular FastAPI service, validated settings, JSON access/error logging and request IDs, CORS, PostgreSQL/Redis connectivity, Alembic baseline, responsive navigation shell and real readiness indicator, persistent Compose services, lockfiles, CI and MIT license.
-- Milestone 2: fictional internal manufacturing ERP, tenant/run reference constraints, deterministic Faker/NumPy generator, meaningful procurement/sales events, alternative paths, Decimal finance, inventory validation, eight anomaly types and separate labels; transactional insertion and failed-run status; protected browsing/creation/export APIs; simulation form, phase progress, actual summaries, paginated tables and downloads.
-- No production identity, real integrations, process-mining pipeline, model training/inference, workflow executor, autonomous agent, persisted human approval service or audit-log service.
+## Implemented modules and API surfaces
+- Foundation: FastAPI configuration, structured request/error logs, explicit CORS, PostgreSQL/Redis readiness, Next.js shell, Compose, migrations and CI.
+- Simulation: 18 ERP/label tables, deterministic fictional manufacturing records, alternate workflows/events, isolated labels, validation, protected simulation APIs and dashboard.
+- Ingestion: four functional connectors, canonical events, field mapping/UTC validation/quarantine, idempotent batches/checkpoints, scoped upload/webhook/retry/export APIs and Integrations UI. No real ERP connection.
+- Mining: app/mining/{preparation,discovery,library,performance,patterns,opportunities,schemas,models,engine,api,benchmark}. Custom DFG/variants/contiguous patterns; PM4Py Inductive Miner/process tree/Petri net/PNML and bounded conformance; elapsed bottlenecks and activity/workflow screening. React Flow Process Intelligence dashboard, case inspection, model/report exports and analysis history.
 
-## API surface (source: app/main.py and app/simulation/api.py)
-| Method | Path | Behaviour |
-|---|---|---|
-| GET | /api/v1/health | Public liveness; currently reports version 0.1.0. |
-| GET | /api/v1/readiness | Public SELECT 1 and Redis PING; 503 on dependency failure. |
-| POST | /api/v1/simulation/runs | Protected validated creation; 202; at most one active run per process. |
-| GET | /api/v1/simulation/runs/{run_id} | Protected tenant-scoped status/configuration/summary. |
-| GET | /api/v1/simulation/runs/{run_id}/summary | Protected summary/status. |
-| GET | /api/v1/simulation/runs/{run_id}/records/{resource} | Protected pagination/filtering. |
-| GET | /api/v1/simulation/runs/{run_id}/events/export | Protected completed-run CSV/JSON stream. |
+Public GET /api/v1/health and /readiness remain unchanged. /api/v1/simulation and /api/v1/ingestion retain all prior routes. New /api/v1/mining provides POST/GET analyses; status, graph, model, variants, variant cases/comparison, performance, bottlenecks, conformance GET/POST, patterns, opportunities and JSON/PNML exports. Exact routes/configuration/limits are in [engine guide](../process-mining-engine.md). Every business-data route uses the opt-in development bearer key and configured organization; synthetic employees are not authenticated users.
 
-Resources: departments, suppliers, customers, products, purchase-orders, invoices, inventory, business-events. Limit 1–200 (default 50), offset 0–1,000,000; exact status where supported, case_id/activity on events. Unsupported values for declared filters fail validation; unknown query parameters are not explicitly rejected. FastAPI also exposes /docs, /redoc and /openapi.json. All simulation access is disabled by default and requires an environment-provided bearer key of at least 32 characters; the key maps to one configured organization. No label resource endpoint exists.
+## Schema and repository
+Alembic head 0004 adds process_analyses and process_model_versions to the existing 18 simulation and five ingestion tables (25 domain tables total, plus Alembic version table). Model artifacts include tenant/run relationships, configuration/results, versioned inferred structure and PNML; derived opportunities are not duplicated into another independent table. apps/backend holds typed Python modules/tests/migrations/uv.lock; apps/frontend holds Next.js/React Flow/TypeScript/Tailwind and npm lockfile. docs contains domain guides, milestone evidence and these five context files; benchmarks contains measured JSON reports. Reserved engines/integrations/agents/ml/infrastructure/root tests directories remain placeholders, not hidden working implementations.
 
-## Database and repository map
-18 domain tables: Organization, SimulationRun, Department, Employee, Supplier, Customer, Product, Inventory, PurchaseRequest, PurchaseOrder, PurchaseOrderItem, GoodsReceipt, Invoice, InvoiceItem, Payment, SalesOrder, BusinessEvent and AnomalyLabel. Alembic head: 0002, following empty baseline 0001. See [ER diagram](../data-model.md).
+## Actual verification and findings
+Local current suite: **41 passed, four live-service checks skipped**, one upstream warning. Backend Ruff lint/format and strict mypy passed; external untyped-library overrides are limited to PM4Py/Pandas/NetworkX. Frontend ESLint, TypeScript and optimized production build passed after fixing a variant-comparison JSX edit. Database migration round trips, PostgreSQL/Redis integration and Compose require CI because Docker is absent locally. Final CI outcome is recorded after verification, not assumed here.
 
-- apps/backend/app: config.py, resources.py, main.py; simulation/{models,schemas,generator,validation,service,api,benchmark}.py.
-- apps/backend/migrations: explicit schema revisions; tests/: foundation and simulation suites; pyproject.toml and uv.lock.
-- apps/frontend/app: layout, global styles, navigation/readiness page and simulation component; package.json/package-lock.json, TypeScript/ESLint/PostCSS configuration.
-- .github/workflows/ci.yml; Dockerfiles and .dockerignore in both apps; root docker-compose.yml, .env.example, .gitignore, AGENTS.md and LICENSE.
-- docs/: architecture, roadmap, data-model, simulation-engine, event-schema, anomaly-generation, milestones/ and context/.
-- benchmarks/: measured milestone-02-default.json; engines/, integrations/, agents/, ml/, infrastructure/ and root tests/ are reserved boundaries with placeholder READMEs. The implemented internal ERP lives under app/simulation, not a real connector in integrations/.
+Benchmark [JSON](../../benchmarks/milestone-04-process-mining.json): seed-42 event prefixes 1,000/10,000/50,000 analyzed in 0.230/1.365/6.178 seconds with allocation tracing; custom DFG matches PM4Py at all sizes. At 50,000: 6,266 cases (166 partial), 23 activities, 31 transitions, 43 variants; held-out fitness 1.0 and precision 0.7841945289 on 50 of 1,254 eligible held-out cases, not the whole population. Peak traced Python memory 66,618,257 bytes (not RSS). See [milestone evidence](../milestones/04-process-mining.md) for timings, known injected delay comparisons and opportunity findings. Ground-truth labels are evaluation-only.
 
-## Actual verification evidence
-[Release CI 50637412858](https://github.com/anoushkawayangankar/Automata/actions/runs/50637412858), on exact commit 25db6b2: **22 backend tests passed**, one upstream warning; Ruff lint/format and strict mypy passed; PostgreSQL migration upgrade/downgrade-to-0001/re-upgrade passed; full-default PostgreSQL persistence and Redis connectivity passed; frontend lint/types/production build passed; Docker builds, Compose health checks and readiness smoke test passed. Milestone 2 local record: 20 passed, two live tests skipped. These are historical verified results, not a claim that this documentation session reran runtime checks. See [session log](SESSION_LOG.md) for this session's checks.
-
-Committed [benchmark evidence](../../benchmarks/milestone-02-default.json): seed 42, 2025 observation window; 5,000 POs, 4,999 invoices, 80,992 events and 414 labels; 123,289 generated records / 10,092 cases validated without errors. Recorded 0.851 seconds measures in-memory generation only, not persistence or guaranteed performance.
-
-## Known issues and limitations
-- API/package metadata and health still report 0.1.0 although release/UI is v0.2.0; documentation records this mismatch without changing application code.
-- Development key is not enterprise identity/RBAC or PostgreSQL RLS. Synthetic employees are not login users. Never expose this deployment as production-ready.
-- Worker/concurrency limit is process-local and non-durable; a crash can strand pending/running runs. No recovery, retention/delete API, global quota or deployment-wide rate limiter.
-- In-memory generation is capped at 10,000 POs; browser downloads buffer exports. Single-line USD purchases omit taxes, FX, BOMs and general ledger. Case starts reserve the last 110 days of the observation window for completion.
-- Polymorphic event/label entity IDs are not SQL foreign keys; validation covers event entity references. Small profiles may contain only one repeated-transaction candidate. Labels are separate, but later ML still needs temporal/case leakage controls.
-- Historical local environment lacked Docker/PostgreSQL/Redis binaries; infrastructure checks ran in CI. Native ARM64 container execution remains unverified.
-- Nonfatal upstream Starlette/httpx and GitHub action-runtime deprecation warnings. No additional confirmed runtime regression is established by this documentation review.
-
-## Milestone 3 additions
-app/ingestion contains connector protocol/adapters, canonical schema, mapping/UTC normalization, validation, five database models, pipeline, APIs and benchmark script. Integrations is now functional. Migration head is 0003. API prefix /api/v1/ingestion provides types, connectors/test/upload/webhook/corrections/jobs, job status/retry, events/export, statistics and quarantine. See ingestion-engine.md for exact endpoints/limits and milestone-03-ingestion.json for measured results. Local verification: 32 passed/three live skips; strict backend quality and frontend lint/types/build passed. [Release CI 51103299533](https://github.com/anoushkawayangankar/Automata/actions/runs/51103299533) passed 35 backend tests, including live concurrency, all migration/Compose checks and frontend quality/build. The earlier v0.2.0 evidence remains historical. Release v0.3.0 was pushed and its peeled remote target verified against the application commit.
-
-Initial ingestion [CI run 51102611365](https://github.com/anoushkawayangankar/Automata/actions/runs/51102611365) passed backend (including PostgreSQL concurrent idempotency), frontend and Compose jobs, with migration round trips. Additional incremental-source/timezone tests and structured quarantine error codes are included in the final verification commit.
+## Known limitations
+Development authorization is not enterprise identity/RBAC/RLS. Mining scheduling is process-local, lacks automatic crash recovery and hard OS resource enforcement; pending/running runs may need operator intervention. Filtering and benchmark prefixes can produce incomplete observations; terminal completion is unknown unless configured. Token metrics/alignment budgets and sampled cases do not establish universal correctness, causality or representative accuracy. All reported intervals are elapsed between events, not effort/execution time. Scores/savings are heuristics/scenarios and never execute. PM4Py is an AGPL-3.0 dependency with independent license terms. No trained ML, autonomous agent, workflow executor or production readiness is claimed. UI diagnostics include functional JSON panels; no browser E2E run or native ARM64 container execution was performed. API/package metadata retains prior 0.1.0 values; do not use it as release-tag evidence.
